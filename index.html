@@ -622,6 +622,85 @@ footer{
   .board-svg{width:70px;height:70px}
   .embed-box iframe{height:520px}
 }
+/* ================= AUTO DARK MODE (FOLLOW DEVICE) ================= */
+@media (prefers-color-scheme: dark){
+  :root{
+    --cream:#161110;
+    --card:#211A18;
+    --tint:#2E231F;
+    --ink:#FFF6E8;
+    --muted:#C7B8AE;
+    --line:#3D302B;
+    --border:2px solid #4F3E38;
+    --shadow:5px 5px 0 #0A0706;
+    --shadow-sm:3px 3px 0 #0A0706;
+  }
+
+  body{
+    background-image:radial-gradient(rgba(255,246,232,.07) 1.2px, transparent 1.2px);
+  }
+  #entrance{
+    background-image:
+      radial-gradient(circle at 12% 20%, rgba(255,199,44,.14), transparent 36%),
+      radial-gradient(circle at 88% 82%, rgba(218,41,28,.18), transparent 38%),
+      radial-gradient(rgba(255,246,232,.08) 1.3px, transparent 1.3px);
+  }
+  header{background:rgba(22,17,16,.92)}
+
+  /* ปรับสีหัวข้อและลิงก์ให้เด่นบนพื้นมืด */
+  .hero-title .brand-red{color:#FF5242;text-shadow:3px 3px 0 #0A0706}
+  .hero-title .brand-sub{background:var(--gold);color:#1E1614}
+  .brand,.modal legend,.err,.linkbox a,.embed-note a{color:#FF7061}
+  .info-tile{background:#261D1A}
+  .info-tile b{color:var(--gold)}
+
+  /* คงตัวหนังสือสีเข้มบนป้าย/ปุ่มสีเหลืองทองและสีขาว */
+  .tag-pill,.btn-enter .go-badge,.n1,.brand-mark,nav a.active,
+  .kiosk-bar.bar-gold,.kiosk-num,.ctrl button,.member-num,
+  .btn-gold,.gear,.entrance-team-btn:hover,.mini-btn:hover{
+    color:#1E1614;
+  }
+
+  /* คงแถบหัวสีเข้มสนิท */
+  .board-head,.kiosk-bar:not(.bar-gold):not(.bar-orange):not(.bar-red),
+  .eval-card-head.head-teacher,.btn-dark,.toast{
+    background:#100C0B;
+  }
+  .btn-dark,.toast{color:var(--gold)}
+
+  /* ปรับกล่องและการ์ดที่เคยเป็นสีขาวล้วน */
+  .board-art{background:linear-gradient(135deg,#2D211D 0%,#3B2820 100%)}
+  .dash-card,.back-home,.btn-line,.entrance-team-btn,.menu-tag,.mini-btn{
+    background:#2B221F;color:var(--ink);border-color:#4F3E38;
+  }
+  .dash-card:hover,.btn-line:hover,.back-home:hover,nav a:hover{background:#382B26}
+  .menu-item{background:#1A1412;border-color:#4F3E38}
+  .menu-item:hover{background:#2E231F}
+  .menu-board{box-shadow:8px 8px 0 var(--gold),8px 8px 0 2px #0A0706}
+  .game-cover-wrap{box-shadow:6px 6px 0 var(--gold),6px 6px 0 2px #0A0706}
+  .slide{background:#1A1412}
+  .placeholder{
+    background:repeating-linear-gradient(-45deg,#241C19,#241C19 14px,#2D231F 14px,#2D231F 28px);
+    border-color:#695246;
+  }
+
+  /* กล่องเนื้อเพลง & หน้าต่างขยายเต็มจอโหมดมืด */
+  .lyrics-card,.theater-lyrics{background:#1B1412;color:#FFF6E8}
+  .lyrics-head,.theater-lyrics-head{background:#291F1C;border-bottom-color:#4F3E38}
+  .lyrics-head b,.theater-lyrics-head b,.theater-title{color:var(--gold)}
+  .theater{background:#120D0C}
+  .theater-top{background:#1B1412;border-bottom-color:#3D302B}
+  .lyrics-scroll{scrollbar-color:var(--gold) #291F1C}
+
+  /* ช่องกรอกในหน้าแอดมิน */
+  .modal input[type=text],.modal input[type=password],.modal select,.modal textarea{
+    background:#161110;color:var(--ink);border-color:#4F3E38;
+  }
+
+  /* คงพื้นขาวเฉพาะโลโก้และ QR Code เพื่อให้สแกนติดและโลโก้ชัดเสมอ */
+  .logo-wrap,.qr{background:#FFFFFF}
+  .qr span{color:#63534B}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -779,7 +858,6 @@ footer{
               <div class="lyrics-head">
                 <b>เนื้อเพลง (ร้องตามได้)</b>
                 <div class="lyrics-tools">
-                  <button class="mini-btn" type="button" data-night-toggle>🌙 กลางคืน</button>
                   <button class="mini-btn" type="button" data-font="-2" aria-label="ลดขนาดตัวอักษร">A-</button>
                   <button class="mini-btn" type="button" data-font="2" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
                   <button class="mini-btn" type="button" id="openTheaterBtn">ขยายเต็มจอ</button>
@@ -918,7 +996,6 @@ footer{
   <div class="theater-top">
     <div class="theater-title">โหมดร้องตามเต็มจอ · เพลงการประมาณค่า (ป.6)</div>
     <div class="theater-actions">
-      <button class="mini-btn" type="button" data-night-toggle>🌙 กลางคืน</button>
       <button class="mini-btn" type="button" data-tfont="-2">ตัวอักษร -</button>
       <button class="mini-btn" type="button" data-tfont="2">ตัวอักษร +</button>
       <button class="mini-btn" type="button" id="nativeFsBtn">เต็มหน้าจออุปกรณ์</button>
@@ -1460,16 +1537,6 @@ function setPwVisible(show){
   $('pwEye').innerHTML = show ? EYE_OFF : EYE_OPEN;
 }
 $('pwEye').onclick = () => setPwVisible($('pw').type === 'password');
-
-document.addEventListener('click', e => {
-  if(!e.target.closest('[data-night-toggle]')) return;
-  const isNight = !document.querySelector('.lyrics-card').classList.contains('night');
-  document.querySelector('.lyrics-card').classList.toggle('night', isNight);
-  $('theaterModal').classList.toggle('night', isNight);
-  document.querySelectorAll('[data-night-toggle]').forEach(btn => {
-    btn.textContent = isNight ? '☀️ กลางวัน' : '🌙 กลางคืน';
-  });
-});
 
 function openAdmin(){
   $('adminModal').classList.add('open');
