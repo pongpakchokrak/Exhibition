@@ -340,62 +340,85 @@ section{padding:42px 0;scroll-margin-top:86px}
 @media(min-width:920px){.song-stage{grid-template-columns:1.45fr 1fr;align-items:stretch}}
 
 .lyrics-card{
-  display:flex;flex-direction:column;background:#1E1614;color:#FFF8EC;
+  display:flex;flex-direction:column;background:#FFFDF9;color:var(--ink);
   border:var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);
-  min-height:320px;max-height:460px;
+  min-height:320px;max-height:460px;transition:background .2s,color .2s;
 }
 .lyrics-head{
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  padding:12px 16px;background:#2C211E;border-bottom:1.5px solid rgba(255,255,255,.12);
+  padding:12px 16px;background:var(--tint);border-bottom:2px solid var(--ink);
 }
-.lyrics-head b{font-family:'Mitr',sans-serif;color:var(--gold);font-size:.98rem}
-.lyrics-tools{display:flex;gap:6px;align-items:center}
+.lyrics-head b{font-family:'Mitr',sans-serif;color:var(--red-d);font-size:.98rem}
+.lyrics-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .mini-btn{
-  background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);
+  background:#fff;color:var(--ink);border:1.5px solid var(--ink);
   border-radius:8px;padding:4px 10px;font-family:'Mitr',sans-serif;font-size:.82rem;cursor:pointer;
+  transition:background .15s,color .15s;
 }
-.mini-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.mini-btn:hover{background:var(--gold);color:var(--ink)}
 .lyrics-scroll{
   flex:1;overflow-y:auto;padding:18px 20px;
   font-size:1.05rem;line-height:1.95;white-space:pre-wrap;
-  scrollbar-color:var(--gold) #2C211E;
+  scrollbar-color:var(--red) var(--tint);
 }
 
-/* Fullscreen Sing-Along Theater Modal */
+/* Night mode for Lyrics Card */
+.lyrics-card.night{background:#1E1614;color:#FFF8EC}
+.lyrics-card.night .lyrics-head{background:#2C211E;border-bottom-color:rgba(255,255,255,.15)}
+.lyrics-card.night .lyrics-head b{color:var(--gold)}
+.lyrics-card.night .mini-btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)}
+.lyrics-card.night .mini-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.lyrics-card.night .lyrics-scroll{scrollbar-color:var(--gold) #2C211E}
+
+/* Fullscreen Sing-Along Theater Modal (Default: Daytime) */
 .theater{
-  position:fixed;inset:0;z-index:250;background:#140F0D;color:#FFF8EC;
-  display:none;flex-direction:column;
+  position:fixed;inset:0;z-index:250;background:var(--cream);color:var(--ink);
+  display:none;flex-direction:column;transition:background .2s,color .2s;
 }
 .theater.open{display:flex}
 .theater-top{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:12px 20px;background:#1E1614;border-bottom:2px solid #3A2C27;flex-shrink:0;
+  padding:12px 20px;background:#fff;border-bottom:var(--border);flex-shrink:0;
 }
-.theater-title{font-family:'Mitr',sans-serif;font-size:1.08rem;color:var(--gold);display:flex;align-items:center;gap:10px}
+.theater-title{font-family:'Mitr',sans-serif;font-size:1.08rem;color:var(--red);display:flex;align-items:center;gap:10px}
 .theater-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .theater-body{
   flex:1;min-height:0;display:grid;grid-template-columns:1fr;
 }
 @media(min-width:900px){.theater-body{grid-template-columns:2.1fr 1fr}}
 .theater-video{
-  background:#000;display:flex;align-items:center;justify-content:center;padding:12px;min-height:240px;
+  background:#1E1614;display:flex;align-items:center;justify-content:center;padding:12px;min-height:240px;
 }
 .theater-video iframe{width:100%;height:100%;border:0;border-radius:12px}
 .theater-lyrics{
-  display:flex;flex-direction:column;background:#1E1614;
-  border-top:2px solid #3A2C27;min-height:0;
+  display:flex;flex-direction:column;background:#FFFDF9;
+  border-top:var(--border);min-height:0;
 }
-@media(min-width:900px){.theater-lyrics{border-top:0;border-left:2px solid #3A2C27}}
+@media(min-width:900px){.theater-lyrics{border-top:0;border-left:var(--border)}}
 .theater-lyrics-head{
-  padding:12px 18px;background:#261C19;border-bottom:1px solid #3A2C27;
+  padding:12px 18px;background:var(--tint);border-bottom:2px solid var(--ink);
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-.theater-lyrics-head b{font-family:'Mitr',sans-serif;color:var(--gold);font-size:1rem}
+.theater-lyrics-head b{font-family:'Mitr',sans-serif;color:var(--red-d);font-size:1rem}
+.theater-lyrics-head span{color:var(--muted)!important}
 .theater-lyrics-scroll{
   flex:1;overflow-y:auto;padding:22px 24px;white-space:pre-wrap;
-  font-size:1.25rem;line-height:2;color:#FFFDF8;
+  font-size:1.25rem;line-height:2;color:var(--ink);
 }
 
+/* Night mode for Fullscreen Theater */
+.theater.night{background:#140F0D;color:#FFF8EC}
+.theater.night .theater-top{background:#1E1614;border-bottom-color:#3A2C27}
+.theater.night .theater-title{color:var(--gold)}
+.theater.night .mini-btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)}
+.theater.night .mini-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.theater.night .theater-lyrics{background:#1E1614;border-color:#3A2C27}
+.theater.night .theater-lyrics-head{background:#261C19;border-bottom-color:#3A2C27}
+.theater.night .theater-lyrics-head b{color:var(--gold)}
+.theater.night .theater-lyrics-head span{color:#CBBFB5!important}
+.theater.night .theater-lyrics-scroll{color:#FFFDF8}
+
+  
 /* Station 2: Handmade Media Carousel + Lightbox */
 .hand-grid{display:grid;gap:22px;grid-template-columns:1fr}
 .hand-grid.has-video{grid-template-columns:1fr}
@@ -562,7 +585,17 @@ footer{
 .modal .panel{
   background:var(--card);border:var(--border);border-radius:20px;padding:24px;
   width:100%;max-width:740px;box-shadow:8px 8px 0 var(--ink);
+  margin:auto 0;
 }
+.modal .panel.is-login{max-width:420px}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.modal .pw-wrap input{padding-right:46px}
+.pw-eye{
+  position:absolute;right:6px;width:36px;height:36px;border:0;border-radius:8px;
+  background:transparent;color:var(--muted);cursor:pointer;
+  display:grid;place-items:center;transition:background .15s,color .15s;
+}
+.pw-eye:hover{background:var(--tint);color:var(--ink)}
 .modal h2{font-size:1.45rem;margin-bottom:14px}
 .modal fieldset{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 .modal legend{font-family:'Mitr',sans-serif;font-weight:600;padding:0 10px;color:var(--red)}
@@ -746,6 +779,7 @@ footer{
               <div class="lyrics-head">
                 <b>เนื้อเพลง (ร้องตามได้)</b>
                 <div class="lyrics-tools">
+                  <button class="mini-btn" type="button" data-night-toggle>🌙 กลางคืน</button>
                   <button class="mini-btn" type="button" data-font="-2" aria-label="ลดขนาดตัวอักษร">A-</button>
                   <button class="mini-btn" type="button" data-font="2" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
                   <button class="mini-btn" type="button" id="openTheaterBtn">ขยายเต็มจอ</button>
@@ -884,6 +918,7 @@ footer{
   <div class="theater-top">
     <div class="theater-title">โหมดร้องตามเต็มจอ · เพลงการประมาณค่า (ป.6)</div>
     <div class="theater-actions">
+      <button class="mini-btn" type="button" data-night-toggle>🌙 กลางคืน</button>
       <button class="mini-btn" type="button" data-tfont="-2">ตัวอักษร -</button>
       <button class="mini-btn" type="button" data-tfont="2">ตัวอักษร +</button>
       <button class="mini-btn" type="button" id="nativeFsBtn">เต็มหน้าจออุปกรณ์</button>
@@ -916,7 +951,12 @@ footer{
     <div id="loginView">
       <h2 id="adminTitle">เข้าสู่หน้าแอดมิน</h2>
       <label for="pw">รหัสผ่าน</label>
-      <input type="password" id="pw" autocomplete="off">
+      <div class="pw-wrap">
+        <input type="password" id="pw" autocomplete="off" placeholder="กรอกรหัสผ่าน">
+        <button type="button" class="pw-eye" id="pwEye" aria-label="แสดงหรือซ่อนรหัสผ่าน">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
       <p class="err" id="pwErr"></p>
       <div class="actions">
         <button class="btn btn-line" id="loginCancel">ยกเลิก</button>
@@ -1412,9 +1452,30 @@ async function saveConfig(next){
 }
 
 /* ================= ADMIN ================= */
+const EYE_OPEN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF  = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+function setPwVisible(show){
+  $('pw').type = show ? 'text' : 'password';
+  $('pwEye').innerHTML = show ? EYE_OFF : EYE_OPEN;
+}
+$('pwEye').onclick = () => setPwVisible($('pw').type === 'password');
+
+document.addEventListener('click', e => {
+  if(!e.target.closest('[data-night-toggle]')) return;
+  const isNight = !document.querySelector('.lyrics-card').classList.contains('night');
+  document.querySelector('.lyrics-card').classList.toggle('night', isNight);
+  $('theaterModal').classList.toggle('night', isNight);
+  document.querySelectorAll('[data-night-toggle]').forEach(btn => {
+    btn.textContent = isNight ? '☀️ กลางวัน' : '🌙 กลางคืน';
+  });
+});
+
 function openAdmin(){
   $('adminModal').classList.add('open');
+  $('adminModal').querySelector('.panel').classList.add('is-login');
   $('loginView').hidden = false; $('adminView').hidden = true;
+  setPwVisible(false);
   $('pw').value = ''; $('pwErr').textContent = ''; $('pw').focus();
 }
 function closeAdmin(){ $('adminModal').classList.remove('open'); }
@@ -1440,8 +1501,11 @@ $('adminClose').onclick = closeAdmin;
 $('adminModal').addEventListener('click', e => { if(e.target.id === 'adminModal') closeAdmin(); });
 $('pw').addEventListener('keydown', e => { if(e.key === 'Enter') $('loginBtn').click(); });
 $('loginBtn').onclick = () => {
-  if($('pw').value === PASSWORD){ fillAdmin(); $('loginView').hidden = true; $('adminView').hidden = false; }
-  else $('pwErr').textContent = 'รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง';
+  if($('pw').value === PASSWORD){
+    fillAdmin();
+    $('adminModal').querySelector('.panel').classList.remove('is-login');
+    $('loginView').hidden = true; $('adminView').hidden = false;
+  } else $('pwErr').textContent = 'รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง';
 };
 
 $('saveBtn').onclick = async () => {
