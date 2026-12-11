@@ -6,252 +6,905 @@
 <title>McDonald's Math Land | นิทรรศการสื่อการสอนคณิตศาสตร์ออนไลน์</title>
 <meta name="claude:search" content="นิทรรศการสื่อการสอนคณิตศาสตร์ออนไลน์ สำหรับนักศึกษาครูประถม มีเพลงการประมาณค่า สื่อทำมือ เกมร้านค้าหาผลบวก พร้อมแบบประเมินความพึงพอใจ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Mitr:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
 :root{
-  --red:#DA291C; --red-d:#B71C1C; --gold:#FFC72C; --orange:#FF7A00;
-  --cream:#FFFBF2; --card:#FFFFFF; --tint:#FFF3D6;
-  --ink:#231917; --muted:#6B5B53; --line:#EFE3CE;
+  --red:#DA291C;
+  --red-d:#B51E13;
+  --gold:#FFC72C;
+  --gold-d:#F2B000;
+  --orange:#FF8C42;
+  --green:#16A34A;
+  --cream:#FFF8EC;
+  --card:#FFFFFF;
+  --tint:#FFF1CC;
+  --ink:#1E1614;
+  --muted:#63534B;
+  --line:#E8DCC7;
+  --border:2.5px solid var(--ink);
+  --shadow:5px 5px 0 var(--ink);
+  --shadow-sm:3px 3px 0 var(--ink);
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:'Sarabun',system-ui,sans-serif;font-size:17px;line-height:1.75;color:var(--ink);background:var(--cream);min-height:100vh;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.btn,.brand,summary{font-family:'Kanit',system-ui,sans-serif}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+body{
+  font-family:'IBM Plex Sans Thai',system-ui,sans-serif;
+  font-size:16.5px;line-height:1.7;color:var(--ink);
+  background-color:var(--cream);
+  background-image:radial-gradient(rgba(30,22,20,.06) 1.2px, transparent 1.2px);
+  background-size:26px 26px;
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.btn,.brand,summary,.font-display{font-family:'Mitr',system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 img{max-width:100%}
 
-/* Entrance */
-#entrance{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:28px 18px;overflow-y:auto;overflow-x:hidden;background-color:var(--cream);background-image:radial-gradient(circle at 15% 15%,rgba(255,199,44,.28),transparent 40%),radial-gradient(circle at 85% 85%,rgba(218,41,28,.14),transparent 42%),radial-gradient(#E8D9BE 1.2px,transparent 1.2px);background-size:100% 100%,100% 100%,24px 24px;color:var(--ink);transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1),visibility .45s}
-#entrance.hide{opacity:0;transform:scale(1.04);visibility:hidden}
-.entrance-card{position:relative;z-index:2;width:100%;max-width:560px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:2px solid #FFE4A3;border-radius:28px;padding:34px 24px 30px;box-shadow:0 20px 50px rgba(218,41,28,.1),0 4px 12px rgba(0,0,0,.04)}
-.logo-wrap{display:inline-block;margin-bottom:16px}
-.logo-wrap img{display:block;max-height:110px;width:auto;max-width:min(70vw,320px);margin:0 auto}
-#logoBox:empty::before{content:"🍔";display:grid;place-items:center;width:74px;height:74px;margin:0 auto 16px;font-size:2.3rem;background:var(--tint);border:3px solid var(--gold);border-radius:22px;box-shadow:0 6px 16px rgba(255,199,44,.3)}
-.welcome-badge{display:inline-block;background:var(--red);color:#fff;font-family:'Kanit',sans-serif;font-size:.9rem;font-weight:600;padding:5px 18px;border-radius:999px;margin-bottom:14px;box-shadow:0 4px 12px rgba(218,41,28,.25)}
-.hero-title{font-size:clamp(2.1rem,7vw,3.5rem);font-weight:700;line-height:1.15;color:var(--red);margin-bottom:12px}
-.hero-title span{color:var(--ink);background:linear-gradient(180deg,transparent 58%,rgba(255,199,44,.65) 58%);padding:0 6px;border-radius:6px}
-#entrance p.lead{max-width:440px;margin:0 auto 20px;color:var(--muted);font-size:1rem;line-height:1.65}
-.pill-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:26px}
-.pill-list span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-family:'Kanit',sans-serif;font-size:.9rem;font-weight:500;color:var(--ink);box-shadow:0 2px 6px rgba(35,25,23,.05)}
-.btn-enter{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#FFC72C 0%,#FFB300 100%);color:var(--ink);border:3px solid var(--red);border-radius:999px;padding:13px 32px;font:700 1.15rem 'Kanit',sans-serif;cursor:pointer;box-shadow:0 6px 0 var(--red),0 12px 24px rgba(218,41,28,.22);transition:transform .18s ease,box-shadow .18s ease}
-.btn-enter:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--red),0 16px 28px rgba(218,41,28,.28)}
-.btn-enter:hover .arrow{transform:translateX(4px)}
-.btn-enter .arrow{transition:transform .18s ease;font-size:1.25rem}
-.btn-enter:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red),0 4px 10px rgba(218,41,28,.2)}
-#entrance .credit{position:relative;z-index:2;font-size:.88rem;color:var(--muted);max-width:460px;line-height:1.5}
-.float-item{position:absolute;font-size:clamp(2rem,5vw,3.2rem);opacity:.22;pointer-events:none;animation:floatSlow 6s ease-in-out infinite}
-.f1{top:8%;left:6%}.f2{top:12%;right:8%;animation-delay:-2s}.f3{bottom:12%;left:10%;animation-delay:-4s}.f4{bottom:10%;right:8%;animation-delay:-1s}
-@keyframes floatSlow{50%{transform:translateY(-14px) rotate(8deg)}}
+/* ================= ENTRANCE (KIOSK POP-ART) ================= */
+#entrance{
+  position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(255,199,44,.32), transparent 36%),
+    radial-gradient(circle at 88% 82%, rgba(218,41,28,.14), transparent 38%),
+    radial-gradient(rgba(30,22,20,.08) 1.3px, transparent 1.3px);
+  background-size:100% 100%, 100% 100%, 26px 26px;
+  overflow-y:auto;overflow-x:hidden;
+  transition:opacity .45s cubic-bezier(.4,0,.2,1), transform .45s cubic-bezier(.4,0,.2,1), visibility .45s;
+}
+#entrance.hide{opacity:0;transform:scale(1.03);visibility:hidden}
 
-/* Header */
-header{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 20px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:1.15rem;color:var(--red);text-decoration:none}
-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.marquee{
+  width:100%;background:var(--red);color:#fff;
+  border-bottom:var(--border);overflow:hidden;white-space:nowrap;
+  padding:9px 0;flex-shrink:0;
+}
+.marquee-track{
+  display:inline-flex;gap:32px;align-items:center;
+  font-family:'Mitr',sans-serif;font-size:.92rem;letter-spacing:.4px;
+  animation:marquee 24s linear infinite;
+}
+.marquee-track span b{color:var(--gold);font-weight:600}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.hero-shell{
+  flex:1;width:100%;max-width:1120px;margin:0 auto;
+  display:grid;grid-template-columns:1fr;gap:32px;align-items:center;
+  padding:28px 20px 24px;
+}
+@media(min-width:900px){
+  .hero-shell{grid-template-columns:1.15fr .95fr;gap:48px;padding:36px 32px}
+}
+.hero-left{text-align:center}
+@media(min-width:900px){.hero-left{text-align:left}}
+
+.hero-top-row{
+  display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;justify-content:center;
+}
+@media(min-width:900px){.hero-top-row{justify-content:flex-start}}
+
+.logo-wrap{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#fff;border:var(--border);border-radius:16px;padding:8px 14px;
+  box-shadow:var(--shadow-sm);
+}
+.logo-wrap img{display:block;max-height:54px;width:auto;max-width:200px}
+
+.tag-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold);color:var(--ink);
+  border:var(--border);border-radius:999px;padding:5px 16px;
+  font-family:'Mitr',sans-serif;font-size:.9rem;font-weight:500;
+  box-shadow:var(--shadow-sm);
+}
+.tag-dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+
+.hero-title{
+  font-size:clamp(2.5rem, 6.2vw, 4.3rem);
+  font-weight:700;line-height:1.06;letter-spacing:-.5px;
+  margin-bottom:16px;color:var(--ink);
+}
+.hero-title .brand-red{
+  color:var(--red);text-shadow:3px 3px 0 var(--gold);display:inline-block;
+}
+.hero-title .brand-sub{
+  display:inline-block;background:var(--ink);color:var(--gold);
+  padding:2px 16px 6px;border-radius:16px;margin-top:6px;transform:rotate(-1.2deg);
+}
+.hero-lead{font-size:1.05rem;color:var(--muted);max-width:480px;margin:0 auto 26px}
+@media(min-width:900px){.hero-lead{margin:0 0 28px}}
+
+.hero-cta-wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+@media(min-width:900px){.hero-cta-wrap{justify-content:flex-start}}
+
+.btn-enter{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  background:var(--red);color:#fff;border:var(--border);border-radius:16px;
+  padding:15px 30px;font:600 1.15rem 'Mitr',sans-serif;cursor:pointer;
+  box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.btn-enter:hover{background:var(--red-d);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn-enter:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn-enter .go-badge{
+  display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:var(--gold);color:var(--ink);font-weight:700;font-size:1rem;transition:transform .2s ease;
+}
+.btn-enter:hover .go-badge{transform:translateX(3px)}
+.hero-meta-note{font-size:.9rem;color:var(--muted);font-weight:500}
+
+/* Right Side: Menu Board Card */
+.menu-board{
+  background:var(--card);border:var(--border);border-radius:26px;
+  box-shadow:10px 10px 0 var(--gold), 10px 10px 0 2.5px var(--ink);
+  overflow:hidden;text-align:left;position:relative;
+}
+.board-head{
+  background:var(--ink);color:#fff;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:var(--border);
+}
+.board-head-title{
+  font-family:'Mitr',sans-serif;font-size:.98rem;color:var(--gold);
+  display:flex;align-items:center;gap:8px;
+}
+.board-dots{display:flex;gap:6px}
+.board-dots i{width:10px;height:10px;border-radius:50%;display:block;border:1.5px solid rgba(255,255,255,.35)}
+.board-dots i:nth-child(1){background:var(--red)}
+.board-dots i:nth-child(2){background:var(--gold)}
+.board-dots i:nth-child(3){background:#34D399}
+
+.board-art{
+  background:linear-gradient(135deg, #FFF5D6 0%, #FFE4B5 100%);
+  padding:20px 20px 14px;border-bottom:var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.board-art-copy small{
+  display:inline-block;background:var(--red);color:#fff;
+  font-family:'Mitr',sans-serif;font-size:.78rem;padding:2px 10px;border-radius:999px;margin-bottom:6px;
+}
+.board-art-copy strong{display:block;font-family:'Mitr',sans-serif;font-size:1.25rem;line-height:1.25;color:var(--ink)}
+.board-art-copy span{font-size:.88rem;color:var(--muted)}
+.board-svg{width:88px;height:88px;flex-shrink:0;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+
+.menu-items{padding:14px 16px 18px;display:grid;gap:10px}
+.menu-item{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  background:var(--cream);border:2px solid var(--ink);border-radius:16px;
+  padding:12px 14px;cursor:pointer;color:var(--ink);
+  transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.menu-item:hover{background:var(--tint);transform:translate(-2px,-2px);box-shadow:var(--shadow-sm)}
+.menu-num{
+  width:40px;height:40px;border-radius:12px;flex-shrink:0;
+  display:grid;place-items:center;font-family:'Mitr',sans-serif;font-weight:700;font-size:1rem;
+  border:2px solid var(--ink);
+}
+.n1{background:var(--gold);color:var(--ink)}
+.n2{background:var(--orange);color:#fff}
+.n3{background:var(--red);color:#fff}
+.menu-text{flex:1;min-width:0}
+.menu-text b{display:block;font-family:'Mitr',sans-serif;font-size:1rem;line-height:1.25}
+.menu-text small{display:block;font-size:.86rem;color:var(--muted)}
+.menu-tag{
+  font-family:'Mitr',sans-serif;font-size:.78rem;font-weight:600;
+  background:#fff;border:1.5px solid var(--ink);border-radius:999px;
+  padding:2px 10px;white-space:nowrap;
+}
+
+.entrance-footer-wrap{
+  width:100%;max-width:1120px;margin:0 auto;padding:12px 20px 24px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;flex-shrink:0;
+}
+.entrance-footer{font-size:.88rem;color:var(--muted)}
+.entrance-team-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fff;border:2px solid var(--ink);border-radius:999px;
+  padding:5px 16px;font-family:'Mitr',sans-serif;font-size:.86rem;font-weight:500;
+  color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink);
+  transition:transform .14s, background .14s;
+}
+.entrance-team-btn:hover{background:var(--gold);transform:translateY(-1px)}
+
+/* ================= MAIN EXHIBITION (UPGRADED KIOSK UI) ================= */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(255,248,236,.95);
+  backdrop-filter:blur(12px);border-bottom:var(--border);
+  padding-top:env(safe-area-inset-top,0px);
+}
+.bar{
+  max-width:1160px;margin:0 auto;display:flex;align-items:center;
+  justify-content:space-between;gap:10px 16px;padding:12px 20px;flex-wrap:wrap;
+}
+.brand-group{display:flex;align-items:center;gap:10px}
+.brand{
+  display:inline-flex;align-items:center;gap:9px;
+  font-weight:700;font-size:1.15rem;color:var(--red);text-decoration:none;
+}
+.brand-mark{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:10px;
+  background:var(--gold);border:2px solid var(--ink);color:var(--ink);font-size:1rem;
+  box-shadow:2px 2px 0 var(--ink);
+}
+.back-home{
+  background:#fff;border:1.5px solid var(--ink);border-radius:999px;
+  padding:3px 11px;font-family:'Mitr',sans-serif;font-size:.78rem;
+  color:var(--ink);cursor:pointer;transition:background .15s;
+}
+.back-home:hover{background:var(--tint)}
+
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
 nav::-webkit-scrollbar{display:none}
-nav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:1rem;font-weight:500}
-nav a:hover{background:var(--tint)}
+nav a{
+  white-space:nowrap;color:var(--ink);text-decoration:none;
+  padding:6px 14px;border-radius:999px;font-family:'Mitr',sans-serif;
+  font-size:.92rem;font-weight:500;border:2px solid transparent;transition:all .15s;
+}
+nav a:hover{background:var(--tint);border-color:var(--ink)}
+nav a.active{background:var(--gold);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
 
-/* Layout */
 #main{display:none}
-#main.show{display:block;animation:fade .8s ease}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-section{padding:48px 0;scroll-margin-top:90px;border-bottom:1px solid var(--line)}
-section:last-of-type{border-bottom:0}
-.sec-head{margin-bottom:24px}
-.meta{display:inline-block;background:var(--tint);color:var(--ink);border-radius:8px;padding:2px 12px;font-size:.95rem;margin-bottom:10px}
-.sec-head h2{font-size:clamp(1.55rem,3.6vw,2.1rem);font-weight:700;line-height:1.3}
-.sec-head p{color:var(--muted);margin-top:6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.grid2{display:grid;gap:20px;grid-template-columns:1fr}
-@media(min-width:860px){.grid2{grid-template-columns:3fr 2fr;align-items:start}}
-h3.sub{font-size:1.25rem;font-weight:600;color:var(--red);margin:22px 0 10px}
-h3.sub:first-child{margin-top:0}
-.stack{display:grid;gap:20px}
-.media-gap{margin-top:26px}
+#main.show{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* Media */
-.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1d1714}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* Top Exhibition Dashboard Strip */
+.dash-strip{padding:28px 0 8px}
+.dash-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr))}
+.dash-card{
+  display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);
+  background:#fff;border:var(--border);border-radius:18px;padding:14px 16px;
+  box-shadow:var(--shadow-sm);transition:transform .15s, box-shadow .15s, background .15s;
+}
+.dash-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);background:var(--tint)}
+.dash-card .d-info{flex:1;min-width:0}
+.dash-card .d-info b{display:block;font-family:'Mitr',sans-serif;font-size:.98rem;line-height:1.2}
+.dash-card .d-info small{display:block;font-size:.82rem;color:var(--muted)}
+.status-chip{
+  font-family:'Mitr',sans-serif;font-size:.72rem;font-weight:600;
+  padding:2px 9px;border-radius:999px;border:1.5px solid var(--ink);white-space:nowrap;
+}
+.status-chip.ready{background:#DCFCE7;color:#14532D}
+.status-chip.prep{background:#FEF3C7;color:#78350F}
+
+/* Section & Kiosk Window Shell */
+section{padding:42px 0;scroll-margin-top:86px}
+.kiosk-box{
+  background:var(--card);border:var(--border);border-radius:26px;
+  box-shadow:8px 8px 0 var(--ink);overflow:hidden;
+}
+.kiosk-bar{
+  background:var(--ink);color:#fff;padding:14px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-bottom:var(--border);
+}
+.kiosk-bar.bar-gold{background:var(--gold);color:var(--ink)}
+.kiosk-bar.bar-orange{background:var(--orange);color:#fff}
+.kiosk-bar.bar-red{background:var(--red);color:#fff}
+.kiosk-bar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kiosk-num{
+  background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;
+  padding:2px 10px;font-family:'Mitr',sans-serif;font-weight:700;font-size:.88rem;
+  box-shadow:2px 2px 0 rgba(0,0,0,.2);
+}
+.kiosk-bar-title{font-family:'Mitr',sans-serif;font-size:1rem;font-weight:600}
+.kiosk-body{padding:26px 24px 28px}
+@media(max-width:600px){.kiosk-body{padding:18px 16px 22px}}
+
+.sec-intro{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-bottom:22px;padding-bottom:18px;border-bottom:2px dashed var(--line);
+}
+.sec-intro h2{font-size:clamp(1.5rem, 3.5vw, 2.15rem);font-weight:700;line-height:1.2}
+.sec-intro p{color:var(--muted);margin-top:4px;font-size:.98rem}
+
+/* Info Cards Grid */
+.info-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));margin-top:22px}
+.info-tile{
+  background:var(--cream);border:2px solid var(--ink);border-radius:16px;
+  padding:16px 18px;position:relative;overflow:hidden;
+}
+.info-tile::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--gold);
+}
+.info-tile.t-red::before{background:var(--red)}
+.info-tile.t-orange::before{background:var(--orange)}
+.info-tile b{display:block;font-family:'Mitr',sans-serif;font-size:.96rem;color:var(--red);margin-bottom:6px}
+.info-tile span{display:block;white-space:pre-line;font-size:.95rem;color:var(--ink)}
+
+/* Media Frames */
+.frame{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;
+  overflow:hidden;background:#14100E;border:var(--border);box-shadow:var(--shadow-sm);
+}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.placeholder{display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:16/9;border-radius:12px;background:#F3ECDD;border:1px dashed #cdbfa6;color:var(--muted);padding:20px}
-.placeholder strong{display:block;font-family:'Kanit',sans-serif;font-weight:600;color:var(--ink);font-size:1.1rem}
-.carousel{overflow:hidden;border-radius:12px;background:#F3ECDD}
-.track{display:flex;transition:transform .5s ease}
-.slide{flex:0 0 100%;aspect-ratio:4/3}
-.slide img{width:100%;height:100%;object-fit:contain;display:block}
-.ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
-.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.3rem;cursor:pointer}
-.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d7c9b0;margin:0 3px}
-.dots i.on{background:var(--red)}
-.cover{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block}
+.placeholder{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  min-height:240px;aspect-ratio:16/9;border-radius:18px;
+  background:repeating-linear-gradient(-45deg, #FFF7E2, #FFF7E2 14px, #FFF1CC 14px, #FFF1CC 28px);
+  border:2.5px dashed #C7A463;color:var(--muted);padding:26px;
+}
+.placeholder strong{display:block;font-family:'Mitr',sans-serif;font-weight:600;color:var(--ink);font-size:1.2rem;margin-bottom:4px}
 
-/* Info */
-.info-grid{display:grid;gap:0 28px;grid-template-columns:1fr}
-@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
-.row{padding:12px 0;border-bottom:1px solid var(--line)}
-.row b{display:block;font-family:'Kanit',sans-serif;font-weight:600;color:var(--red);font-size:1rem}
-.row span{white-space:pre-line}
-details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:20px;background:var(--card)}
-summary{cursor:pointer;font-weight:600;color:var(--red);font-size:1.05rem}
-details pre{white-space:pre-wrap;font:inherit;margin-top:12px}
+/* Station 1: Song + Live Lyrics Side-by-Side */
+.song-stage{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:920px){.song-stage{grid-template-columns:1.45fr 1fr;align-items:stretch}}
 
-/* Buttons and links */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:1.02rem;text-decoration:none;border-radius:10px;padding:13px 22px;border:1px solid transparent;cursor:pointer;min-height:48px;text-align:center;transition:background .2s}
+.lyrics-card{
+  display:flex;flex-direction:column;background:#1E1614;color:#FFF8EC;
+  border:var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);
+  min-height:320px;max-height:460px;
+}
+.lyrics-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:12px 16px;background:#2C211E;border-bottom:1.5px solid rgba(255,255,255,.12);
+}
+.lyrics-head b{font-family:'Mitr',sans-serif;color:var(--gold);font-size:.98rem}
+.lyrics-tools{display:flex;gap:6px;align-items:center}
+.mini-btn{
+  background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);
+  border-radius:8px;padding:4px 10px;font-family:'Mitr',sans-serif;font-size:.82rem;cursor:pointer;
+}
+.mini-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.lyrics-scroll{
+  flex:1;overflow-y:auto;padding:18px 20px;
+  font-size:1.05rem;line-height:1.95;white-space:pre-wrap;
+  scrollbar-color:var(--gold) #2C211E;
+}
+
+/* Fullscreen Sing-Along Theater Modal */
+.theater{
+  position:fixed;inset:0;z-index:250;background:#140F0D;color:#FFF8EC;
+  display:none;flex-direction:column;
+}
+.theater.open{display:flex}
+.theater-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 20px;background:#1E1614;border-bottom:2px solid #3A2C27;flex-shrink:0;
+}
+.theater-title{font-family:'Mitr',sans-serif;font-size:1.08rem;color:var(--gold);display:flex;align-items:center;gap:10px}
+.theater-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.theater-body{
+  flex:1;min-height:0;display:grid;grid-template-columns:1fr;
+}
+@media(min-width:900px){.theater-body{grid-template-columns:2.1fr 1fr}}
+.theater-video{
+  background:#000;display:flex;align-items:center;justify-content:center;padding:12px;min-height:240px;
+}
+.theater-video iframe{width:100%;height:100%;border:0;border-radius:12px}
+.theater-lyrics{
+  display:flex;flex-direction:column;background:#1E1614;
+  border-top:2px solid #3A2C27;min-height:0;
+}
+@media(min-width:900px){.theater-lyrics{border-top:0;border-left:2px solid #3A2C27}}
+.theater-lyrics-head{
+  padding:12px 18px;background:#261C19;border-bottom:1px solid #3A2C27;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.theater-lyrics-head b{font-family:'Mitr',sans-serif;color:var(--gold);font-size:1rem}
+.theater-lyrics-scroll{
+  flex:1;overflow-y:auto;padding:22px 24px;white-space:pre-wrap;
+  font-size:1.25rem;line-height:2;color:#FFFDF8;
+}
+
+/* Station 2: Handmade Media Carousel + Lightbox */
+.hand-grid{display:grid;gap:22px;grid-template-columns:1fr}
+.hand-grid.has-video{grid-template-columns:1fr}
+@media(min-width:920px){.hand-grid.has-video{grid-template-columns:1.15fr 1fr;align-items:start}}
+
+.sub-label{
+  display:inline-flex;align-items:center;gap:8px;font-family:'Mitr',sans-serif;
+  font-size:1.05rem;font-weight:600;color:var(--ink);margin-bottom:12px;
+}
+.carousel{
+  overflow:hidden;border-radius:18px;background:var(--cream);
+  border:var(--border);box-shadow:var(--shadow-sm);position:relative;
+}
+.track{display:flex;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.slide{flex:0 0 100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#FFF4D6}
+.slide img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.ctrl button{
+  width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);
+  background:var(--gold);color:var(--ink);font-size:1.35rem;font-weight:700;cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);
+}
+.ctrl button:active{transform:translate(2px,2px);box-shadow:none}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#DECBA8;margin:0 4px;cursor:pointer;border:1.5px solid var(--ink)}
+.dots i.on{background:var(--red);transform:scale(1.2)}
+
+.lightbox{
+  position:fixed;inset:0;z-index:260;background:rgba(20,15,13,.9);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:95vw;max-height:90vh;border-radius:14px;border:3px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+/* Station 3: Game Arcade Showcase */
+.game-grid{display:grid;gap:24px;grid-template-columns:1fr}
+@media(min-width:880px){.game-grid{grid-template-columns:1.25fr 1fr;align-items:start}}
+.game-cover-wrap{
+  position:relative;border-radius:20px;overflow:hidden;
+  border:var(--border);box-shadow:6px 6px 0 var(--gold), 6px 6px 0 2.5px var(--ink);
+  background:var(--tint);
+}
+.cover{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.game-badge-float{
+  position:absolute;top:14px;left:14px;background:var(--red);color:#fff;
+  border:2px solid var(--ink);border-radius:999px;padding:4px 14px;
+  font-family:'Mitr',sans-serif;font-size:.82rem;font-weight:600;box-shadow:2px 2px 0 var(--ink);
+}
+.game-cta-box{
+  background:var(--cream);border:var(--border);border-radius:20px;padding:22px;
+  box-shadow:var(--shadow-sm);
+}
+.btn-play-big{
+  width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--red);color:#fff;border:var(--border);border-radius:16px;
+  padding:16px 24px;font:700 1.2rem 'Mitr',sans-serif;text-decoration:none;cursor:pointer;
+  box-shadow:var(--shadow);transition:transform .14s,box-shadow .14s,background .14s;
+}
+.btn-play-big:hover:not([disabled]){background:var(--red-d);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn-play-big:active:not([disabled]){transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn-play-big[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
+
+/* Section 4: Evaluation (Embedded Forms + Embedded Padlet) */
+.eval-stack{display:grid;gap:26px}
+.eval-card{
+  background:var(--card);border:var(--border);border-radius:22px;overflow:hidden;
+  box-shadow:6px 6px 0 var(--ink);
+}
+.eval-card-head{
+  padding:16px 22px;border-bottom:var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--tint);
+}
+.eval-card-head.head-teacher{background:var(--ink);color:#fff}
+.eval-card-head h3{font-size:1.18rem;font-weight:600;margin:0}
+.eval-card-head.head-teacher h3{color:var(--gold)}
+.eval-card-body{padding:22px}
+
+.eval-top-split{display:grid;gap:18px;grid-template-columns:1fr;align-items:center;margin-bottom:20px}
+@media(min-width:760px){.eval-top-split{grid-template-columns:1fr auto}}
+
+.embed-box{
+  width:100%;border:var(--border);border-radius:16px;overflow:hidden;
+  background:#fff;box-shadow:var(--shadow-sm);
+}
+.embed-box iframe{width:100%;height:640px;border:0;display:block}
+.embed-box.padlet-embed iframe{height:580px}
+.embed-note{
+  padding:10px 14px;background:var(--cream);border-top:1.5px solid var(--line);
+  font-size:.86rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+.qr{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:12px 14px;background:#fff;border:var(--border);
+  border-radius:16px;width:fit-content;margin:0 auto;box-shadow:var(--shadow-sm);
+}
+.qr img{width:136px;height:auto;display:block}
+.qr span{color:var(--muted);font-size:.82rem;text-align:center}
+
+/* Section 5: Team / Organizers (Admin Controlled) */
+.team-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr))}
+.member-card{
+  display:flex;align-items:center;gap:14px;background:var(--cream);
+  border:2px solid var(--ink);border-radius:16px;padding:14px 16px;
+  box-shadow:var(--shadow-sm);
+}
+.member-num{
+  width:38px;height:38px;border-radius:12px;flex-shrink:0;
+  background:var(--gold);border:2px solid var(--ink);color:var(--ink);
+  display:grid;place-items:center;font-family:'Mitr',sans-serif;font-weight:700;
+}
+.member-info b{display:block;font-family:'Mitr',sans-serif;font-size:1rem;line-height:1.3}
+.member-info small{display:block;font-size:.86rem;color:var(--muted)}
+.team-note{
+  margin-top:18px;padding:14px 18px;background:var(--tint);border:2px dashed var(--ink);
+  border-radius:14px;font-size:.95rem;white-space:pre-line;
+}
+
+/* Shared Buttons & Links */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:600;font-size:.96rem;text-decoration:none;border-radius:12px;
+  padding:10px 18px;border:2px solid var(--ink);cursor:pointer;min-height:44px;
+  text-align:center;box-shadow:var(--shadow-sm);transition:transform .14s,box-shadow .14s,background .14s;
+}
+.btn:hover:not([disabled]){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active:not([disabled]){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .btn-red{background:var(--red);color:#fff}
-.btn-red:hover{background:var(--red-d)}
+.btn-red:hover:not([disabled]){background:var(--red-d)}
 .btn-gold{background:var(--gold);color:var(--ink)}
-.btn-gold:hover{background:#dca933}
-.btn-line{background:var(--card);color:var(--ink);border-color:var(--line)}
-.btn-line:hover{background:var(--tint)}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.linkbox{margin-top:16px;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:12px 14px;word-break:break-all;font-size:1rem}
-.linkbox small{display:block;color:var(--muted);font-size:.9rem}
+.btn-gold:hover:not([disabled]){background:var(--gold-d)}
+.btn-dark{background:var(--ink);color:var(--gold)}
+.btn-dark:hover:not([disabled]){background:#332622}
+.btn-line{background:#fff;color:var(--ink)}
+.btn-line:hover:not([disabled]){background:var(--tint)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 
-/* Evaluation */
-.eval-grid{display:grid;gap:20px;grid-template-columns:1fr}
-@media(min-width:860px){.eval-grid{grid-template-columns:3fr 2fr}}
-.qr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:20px auto 0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:12px;width:fit-content}
-.qr img{width:200px;max-width:70vw;height:auto;display:block}
-.qr span{color:var(--muted);font-size:.95rem}
-.teacher{background:var(--tint)}
+.linkbox{
+  margin-top:14px;background:var(--cream);border:2px solid var(--line);
+  border-radius:12px;padding:10px 14px;word-break:break-all;font-size:.92rem;
+}
+.linkbox small{display:block;color:var(--muted);font-size:.8rem;font-family:'Mitr',sans-serif}
+.linkbox a{color:var(--red);font-weight:600;text-decoration:underline}
 
-footer{text-align:center;color:var(--muted);font-size:.95rem;padding:36px 20px 96px;border-top:1px solid var(--line)}
+footer{
+  text-align:center;color:var(--muted);font-size:.92rem;
+  padding:34px 20px 92px;border-top:var(--border);background:var(--card);margin-top:24px;
+}
 
 /* Admin */
-.gear{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.1rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.modal{position:fixed;inset:0;z-index:200;background:rgba(42,32,27,.55);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px}
+.gear{
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  z-index:120;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);
+  background:var(--gold);color:var(--ink);font-size:1.15rem;cursor:pointer;
+  box-shadow:var(--shadow-sm);
+}
+.gear:active{transform:translate(2px,2px);box-shadow:none}
+.modal{
+  position:fixed;inset:0;z-index:280;background:rgba(30,22,20,.6);backdrop-filter:blur(4px);
+  display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px;
+}
 .modal.open{display:flex}
-.modal .panel{background:var(--card);border-radius:16px;padding:24px;width:100%;max-width:720px}
-.modal h2{font-size:1.5rem;margin-bottom:14px}
-.modal fieldset{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
-.modal legend{font-family:'Kanit',sans-serif;font-weight:600;padding:0 8px;color:var(--red)}
-.modal label{display:block;font-size:1rem;font-weight:500;margin:12px 0 4px}
-.modal input[type=text],.modal input[type=password],.modal select,.modal textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #d9ccb4;border-radius:10px;background:#fff;color:var(--ink)}
-.modal textarea{min-height:88px;resize:vertical}
+.modal .panel{
+  background:var(--card);border:var(--border);border-radius:20px;padding:24px;
+  width:100%;max-width:740px;box-shadow:8px 8px 0 var(--ink);
+}
+.modal h2{font-size:1.45rem;margin-bottom:14px}
+.modal fieldset{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.modal legend{font-family:'Mitr',sans-serif;font-weight:600;padding:0 10px;color:var(--red)}
+.modal label{display:block;font-size:.94rem;font-weight:600;margin:12px 0 4px}
+.modal .hint{font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.modal input[type=text],.modal input[type=password],.modal select,.modal textarea{
+  width:100%;font:inherit;padding:10px 12px;border:1.5px solid #D5C5AA;border-radius:10px;background:#fff;color:var(--ink);
+}
+.modal textarea{min-height:86px;resize:vertical}
 .modal .actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
-.err{color:#A3261C;font-weight:500;min-height:1.4em;margin-top:8px}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.err{color:var(--red);font-weight:600;min-height:1.4em;margin-top:8px;font-size:.95rem}
+.toast{
+  position:fixed;left:50%;bottom:88px;transform:translateX(-50%);
+  background:var(--ink);color:var(--gold);border:2px solid var(--gold);
+  padding:10px 20px;border-radius:999px;font-family:'Mitr',sans-serif;
+  z-index:320;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center;
+}
 .toast.show{opacity:1}
 
-@media (max-width:520px){ body{font-size:16px} .card{padding:18px} section{padding:36px 0} }
+@media (max-width:520px){
+  body{font-size:15.5px}
+  section{padding:30px 0}
+  .board-art{padding:16px}
+  .board-svg{width:70px;height:70px}
+  .embed-box iframe{height:520px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
+<!-- ==================== ENTRANCE ==================== -->
 <div id="entrance">
-  <span class="float-item f1" aria-hidden="true">🍔</span>
-  <span class="float-item f2" aria-hidden="true">🍟</span>
-  <span class="float-item f3" aria-hidden="true">➕</span>
-  <span class="float-item f4" aria-hidden="true">🔢</span>
-
-  <div class="entrance-card">
-    <div id="logoBox"></div>
-    <span class="welcome-badge">✨ ยินดีต้อนรับสู่นิทรรศการ</span>
-    <h1 class="hero-title">McDonald's<br><span>Math Land</span></h1>
-    <p class="lead">นิทรรศการสื่อการสอนคณิตศาสตร์ออนไลน์ ที่เปลี่ยนเรื่องตัวเลขให้สนุกเหมือนเดินเข้าร้านโปรด</p>
-    <div class="pill-list">
-      <span>🎵 สื่อเพลง ป.6</span>
-      <span>✂️ สื่อมือสื่อใหญ่</span>
-      <span>🍔 เกมร้านค้า ป.2</span>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>★ <b>MCDONALD'S MATH LAND</b></span>
+      <span>• นิทรรศการสื่อการสอนคณิตศาสตร์ออนไลน์</span>
+      <span>• <b>ฐานที่ 1</b> เพลงการประมาณค่า (ป.6)</span>
+      <span>• <b>ฐานที่ 2</b> สื่อมือสื่อใหญ่</span>
+      <span>• <b>ฐานที่ 3</b> เกมร้านค้าหาผลบวก (ป.2)</span>
+      <span>★ <b>MCDONALD'S MATH LAND</b></span>
+      <span>• นิทรรศการสื่อการสอนคณิตศาสตร์ออนไลน์</span>
+      <span>• <b>ฐานที่ 1</b> เพลงการประมาณค่า (ป.6)</span>
+      <span>• <b>ฐานที่ 2</b> สื่อมือสื่อใหญ่</span>
+      <span>• <b>ฐานที่ 3</b> เกมร้านค้าหาผลบวก (ป.2)</span>
     </div>
-    <button class="btn-enter" id="enterBtn">
-      <span>เข้าสู่นิทรรศการ</span>
-      <span class="arrow">→</span>
-    </button>
   </div>
 
-  <p class="credit">สาขาวิชาการประถมศึกษา คณะศึกษาศาสตร์ มหาวิทยาลัยรามคำแหง · รหัสวิชา CEE3403</p>
+  <div class="hero-shell">
+    <div class="hero-left">
+      <div class="hero-top-row">
+        <div id="logoBox"></div>
+        <span class="tag-pill"><i class="tag-dot"></i> นิทรรศการสื่อการสอนออนไลน์ · CEE3403</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="brand-red">McDonald's</span><br>
+        <span class="brand-sub">Math Land</span>
+      </h1>
+
+      <p class="hero-lead">
+        ยินดีต้อนรับสู่พื้นที่เรียนรู้คณิตศาสตร์ระดับประถมศึกษา ครบทั้งสื่อเพลง สื่อทำมือชิ้นใหญ่ และเกมร้านค้าดิจิทัล เลือกชมและร่วมประเมินผลได้ทันที
+      </p>
+
+      <div class="hero-cta-wrap">
+        <button class="btn-enter" id="enterBtn">
+          <span>เข้าสู่นิทรรศการ</span>
+          <span class="go-badge">→</span>
+        </button>
+        <span class="hero-meta-note">พร้อมให้ชม 3 ฐานกิจกรรม</span>
+      </div>
+    </div>
+
+    <div class="menu-board" aria-label="ภาพรวม 3 ฐานกิจกรรม">
+      <div class="board-head">
+        <div class="board-head-title">ORDER MENU · 3 ฐานนิทรรศการ</div>
+        <div class="board-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="board-art">
+        <div class="board-art-copy">
+          <small>SPECIAL COMBO</small>
+          <strong>เสิร์ฟความรู้คณิตฯ แบบเต็มอิ่ม</strong>
+          <span>กดเลือกเมนูด้านล่างเพื่อข้ามไปชมแต่ละฐานได้ทันที</span>
+        </div>
+        <svg class="board-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#1E1614" stroke-width="4"/>
+          <path d="M24 58C24 38 40 28 60 28C80 28 96 38 96 58H24Z" fill="#FF9F1C" stroke="#1E1614" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="46" cy="40" r="2.5" fill="#FFF8EC"/><circle cx="60" cy="36" r="2.5" fill="#FFF8EC"/><circle cx="74" cy="42" r="2.5" fill="#FFF8EC"/>
+          <path d="M22 62C28 58 34 66 40 62C46 58 52 66 58 62C64 58 70 66 76 62C82 58 88 66 98 62" stroke="#2EC4B6" stroke-width="6" stroke-linecap="round"/>
+          <path d="M26 68H94L88 76H32L26 68Z" fill="#FFC72C" stroke="#1E1614" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="24" y="75" width="72" height="11" rx="5.5" fill="#7F3F27" stroke="#1E1614" stroke-width="3.5"/>
+          <path d="M26 86H94V90C94 95 90 98 85 98H35C30 98 26 95 26 90V86Z" fill="#FF9F1C" stroke="#1E1614" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="96" cy="24" r="14" fill="#DA291C" stroke="#1E1614" stroke-width="3.5"/>
+          <path d="M96 18V30M90 24H102" stroke="#FFC72C" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="menu-items">
+        <button class="menu-item" data-jump="#song" type="button">
+          <span class="menu-num n1">01</span>
+          <span class="menu-text">
+            <b>เพลงการประมาณค่า</b>
+            <small>สื่อเพลงประกอบจังหวะพร้อมเนื้อร้อง</small>
+          </span>
+          <span class="menu-tag">ป.6</span>
+        </button>
+
+        <button class="menu-item" data-jump="#hand" type="button">
+          <span class="menu-num n2">02</span>
+          <span class="menu-text">
+            <b>สื่อมือสื่อใหญ่</b>
+            <small>ภาพถ่ายกลไกและคลิปสาธิตวิธีเล่น</small>
+          </span>
+          <span class="menu-tag">ทำมือ</span>
+        </button>
+
+        <button class="menu-item" data-jump="#game" type="button">
+          <span class="menu-num n3">03</span>
+          <span class="menu-text">
+            <b>เกมร้านค้า McDonald's</b>
+            <small>การหาผลบวกจำนวนนับไม่เกิน 1,000</small>
+          </span>
+          <span class="menu-tag">ป.2</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="entrance-footer-wrap">
+    <p class="entrance-footer">สาขาวิชาการประถมศึกษา คณะศึกษาศาสตร์ มหาวิทยาลัยรามคำแหง · รหัสวิชา CEE3403</p>
+    <div id="entranceTeamWrap"></div>
+  </div>
 </div>
 
+<!-- ==================== MAIN EXHIBITION ==================== -->
 <div id="main">
   <header>
     <div class="bar">
-      <a class="brand" href="#top">McDonald's Math Land</a>
-      <nav aria-label="เมนูฐานนิทรรศการ">
-        <a href="#song">สื่อเพลง</a>
-        <a href="#hand">สื่อทำมือ</a>
-        <a href="#game">เกมดิจิทัล</a>
+      <div class="brand-group">
+        <a class="brand" href="#top"><span class="brand-mark">M</span> McDonald's Math Land</a>
+        <button class="back-home" id="backEntranceBtn" type="button">หน้าต้อนรับ</button>
+      </div>
+      <nav aria-label="เมนูฐานนิทรรศการ" id="mainNav">
+        <a href="#song">01 สื่อเพลง</a>
+        <a href="#hand">02 สื่อทำมือ</a>
+        <a href="#game">03 เกมดิจิทัล</a>
         <a href="#eval">ประเมินผล</a>
+        <a href="#team" id="navTeam" hidden>คณะผู้จัดทำ</a>
       </nav>
     </div>
   </header>
 
+  <!-- Quick Status Strip -->
+  <div class="wrap dash-strip" id="top">
+    <div class="dash-grid" id="dashGrid"></div>
+  </div>
+
+  <!-- BASE 1: SONG -->
   <section id="song">
-    <div class="wrap stack">
-      <div class="sec-head">
-        <span class="meta">ระดับชั้น ป.6</span>
-        <h2>เพลงการประมาณค่า</h2>
-        <p>ฟังเพลงและร้องตามเนื้อเพลง เพื่อทบทวนการประมาณค่าอย่างสนุก</p>
+    <div class="wrap">
+      <div class="kiosk-box">
+        <div class="kiosk-bar bar-gold">
+          <div class="kiosk-bar-left">
+            <span class="kiosk-num">MENU 01</span>
+            <span class="kiosk-bar-title">สื่อเพลง · ระดับชั้น ป.6</span>
+          </div>
+          <div id="songHeaderBtn"></div>
+        </div>
+        <div class="kiosk-body">
+          <div class="sec-intro">
+            <div>
+              <h2>เพลงการประมาณค่า</h2>
+              <p>ฟังเพลงและร้องตามเนื้อเพลงประกอบ เพื่อทบทวนหลักการประมาณค่าอย่างสนุกสนาน</p>
+            </div>
+          </div>
+
+          <div class="song-stage">
+            <div id="song-media"></div>
+            <div class="lyrics-card">
+              <div class="lyrics-head">
+                <b>เนื้อเพลง (ร้องตามได้)</b>
+                <div class="lyrics-tools">
+                  <button class="mini-btn" type="button" data-font="-2" aria-label="ลดขนาดตัวอักษร">A-</button>
+                  <button class="mini-btn" type="button" data-font="2" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+                  <button class="mini-btn" type="button" id="openTheaterBtn">ขยายเต็มจอ</button>
+                </div>
+              </div>
+              <div class="lyrics-scroll" id="song-lyrics"></div>
+            </div>
+          </div>
+
+          <div class="info-cards" id="song-info"></div>
+        </div>
       </div>
-      <div id="song-media"></div>
-      <div class="card" id="song-info"></div>
-      <details>
-        <summary>เนื้อเพลง (Lyrics)</summary>
-        <pre id="song-lyrics"></pre>
-      </details>
     </div>
   </section>
 
+  <!-- BASE 2: HANDMADE -->
   <section id="hand">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>สื่อมือสื่อใหญ่</h2>
-        <p>สื่อทำมือสำหรับจัดกิจกรรมในชั้นเรียน พร้อมวิธีการเล่นและวัสดุที่ใช้</p>
-      </div>
-      <div class="card">
-        <h3 class="sub">รูปถ่ายสื่อ</h3>
-        <div id="hand-gallery"></div>
-        <h3 class="sub">วิธีการเล่น</h3>
-        <div id="hand-reel"></div>
-        <div id="hand-info" class="media-gap"></div>
+      <div class="kiosk-box">
+        <div class="kiosk-bar bar-orange">
+          <div class="kiosk-bar-left">
+            <span class="kiosk-num">MENU 02</span>
+            <span class="kiosk-bar-title">สื่อทำมือ · สื่อมือสื่อใหญ่</span>
+          </div>
+        </div>
+        <div class="kiosk-body">
+          <div class="sec-intro">
+            <div>
+              <h2>สื่อมือสื่อใหญ่</h2>
+              <p>สื่อทำมือสำหรับจัดกิจกรรมในชั้นเรียน คลิกที่ภาพเพื่อขยายดูรายละเอียดได้</p>
+            </div>
+          </div>
+
+          <div class="hand-grid" id="handMediaGrid">
+            <div>
+              <div class="sub-label">ภาพถ่ายผลงาน</div>
+              <div id="hand-gallery"></div>
+            </div>
+            <div id="hand-video-col" hidden>
+              <div class="sub-label">วิดีโอสาธิตวิธีการเล่น</div>
+              <div id="hand-reel"></div>
+            </div>
+          </div>
+
+          <div class="info-cards" id="hand-info"></div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- BASE 3: DIGITAL GAME -->
   <section id="game">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="meta">ระดับชั้น ป.2</span>
-        <h2>เกมเทคโนโลยี: ร้านค้า McDonald's</h2>
-        <p>หัวข้อ การหาผลบวกของจำนวนนับไม่เกิน 1,000</p>
-      </div>
-      <div class="grid2">
-        <div class="card" id="game-media"></div>
-        <div class="card">
-          <div id="game-action"></div>
-          <div id="game-info" class="media-gap"></div>
+      <div class="kiosk-box">
+        <div class="kiosk-bar bar-red">
+          <div class="kiosk-bar-left">
+            <span class="kiosk-num">MENU 03</span>
+            <span class="kiosk-bar-title">เกมเทคโนโลยี · ระดับชั้น ป.2</span>
+          </div>
+        </div>
+        <div class="kiosk-body">
+          <div class="sec-intro">
+            <div>
+              <h2>เกมเทคโนโลยี: ร้านค้า McDonald's</h2>
+              <p>หัวข้อ การหาผลบวกของจำนวนนับไม่เกิน 1,000</p>
+            </div>
+          </div>
+
+          <div class="game-grid">
+            <div id="game-media"></div>
+            <div class="game-cta-box" id="game-action"></div>
+          </div>
+
+          <div class="info-cards" id="game-info"></div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- SECTION 4: EVALUATION -->
   <section id="eval">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>ประเมินผลและฝากข้อความ</h2>
-        <p>ขอขอบคุณทุกความคิดเห็นที่ช่วยพัฒนาสื่อการสอน</p>
+      <div class="sec-intro" style="border-bottom:0;margin-bottom:18px;padding-bottom:0">
+        <div>
+          <span class="kiosk-num" style="background:var(--gold);margin-bottom:8px;display:inline-block">CHECKOUT</span>
+          <h2>ประเมินผลและฝากข้อความ</h2>
+          <p>ร่วมทำแบบประเมินความพึงพอใจผ่านหน้านี้ หรือส่งข้อเสนอแนะบน Padlet ได้ทันที</p>
+        </div>
       </div>
-      <div class="eval-grid">
-        <div class="card" id="eval-public"></div>
-        <div class="card teacher">
-          <h3 class="sub" style="margin-top:0">สำหรับอาจารย์ผู้ประเมิน</h3>
-          <p>เปิดหน้าแสดงความคิดเห็นบน Padlet เพื่อให้ข้อเสนอแนะเพิ่มเติม</p>
-          <div id="padlet-box"></div>
+
+      <div class="eval-stack">
+        <!-- Public Google Form -->
+        <div class="eval-card">
+          <div class="eval-card-head">
+            <h3>แบบประเมินความพึงพอใจ (ผู้เข้าชมทั่วไป)</h3>
+            <div id="formHeadBtns"></div>
+          </div>
+          <div class="eval-card-body" id="eval-public"></div>
+        </div>
+
+        <!-- Teacher Padlet -->
+        <div class="eval-card">
+          <div class="eval-card-head head-teacher">
+            <h3>สำหรับอาจารย์ผู้ประเมิน (Padlet)</h3>
+            <div id="padletHeadBtns"></div>
+          </div>
+          <div class="eval-card-body" id="padlet-box"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>สาขาวิชาการประถมศึกษา คณะศึกษาศาสตร์ มหาวิทยาลัยรามคำแหง · รหัสวิชา CEE3403</footer>
+  <!-- SECTION 5: TEAM / ORGANIZERS (Shown only when enabled in Admin) -->
+  <section id="team" hidden>
+    <div class="wrap">
+      <div class="kiosk-box">
+        <div class="kiosk-bar">
+          <div class="kiosk-bar-left">
+            <span class="kiosk-num" style="background:var(--gold)">CREDITS</span>
+            <span class="kiosk-bar-title">คณะผู้จัดทำนิทรรศการ</span>
+          </div>
+        </div>
+        <div class="kiosk-body" id="team-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>McDonald's Math Land</strong> · นิทรรศการสื่อการสอนคณิตศาสตร์ออนไลน์<br>
+    สาขาวิชาการประถมศึกษา คณะศึกษาศาสตร์ มหาวิทยาลัยรามคำแหง · รหัสวิชา CEE3403
+  </footer>
+</div>
+
+<!-- ==================== FULLSCREEN SING-ALONG THEATER ==================== -->
+<div class="theater" id="theaterModal" role="dialog" aria-modal="true" aria-label="โหมดขยายเต็มจอพร้อมเนื้อเพลง">
+  <div class="theater-top">
+    <div class="theater-title">โหมดร้องตามเต็มจอ · เพลงการประมาณค่า (ป.6)</div>
+    <div class="theater-actions">
+      <button class="mini-btn" type="button" data-tfont="-2">ตัวอักษร -</button>
+      <button class="mini-btn" type="button" data-tfont="2">ตัวอักษร +</button>
+      <button class="mini-btn" type="button" id="nativeFsBtn">เต็มหน้าจออุปกรณ์</button>
+      <button class="btn btn-gold" type="button" id="closeTheaterBtn" style="min-height:36px;padding:6px 16px">ปิดหน้าต่าง ✕</button>
+    </div>
+  </div>
+  <div class="theater-body">
+    <div class="theater-video" id="theaterVideo"></div>
+    <div class="theater-lyrics">
+      <div class="theater-lyrics-head">
+        <b>เนื้อเพลง (Lyrics)</b>
+        <span style="font-size:.82rem;color:#CBBFB5">เลื่อนลงเพื่ออ่านต่อ</span>
+      </div>
+      <div class="theater-lyrics-scroll" id="theaterLyrics"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== IMAGE LIGHTBOX ==================== -->
+<div class="lightbox" id="lightbox" aria-label="ดูภาพขนาดเต็ม">
+  <img id="lightboxImg" src="" alt="ภาพขยาย">
 </div>
 
 <button class="gear" id="gearBtn" aria-label="เข้าสู่หน้าแอดมิน">⚙</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ==================== ADMIN MODAL ==================== -->
 <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
   <div class="panel">
     <div id="loginView">
@@ -264,8 +917,9 @@ footer{text-align:center;color:var(--muted);font-size:.95rem;padding:36px 20px 9
         <button class="btn btn-red" id="loginBtn">เข้าสู่ระบบ</button>
       </div>
     </div>
+
     <div id="adminView" hidden>
-      <h2>หน้าแอดมิน</h2>
+      <h2>จัดการข้อมูลนิทรรศการ (Admin)</h2>
 
       <fieldset>
         <legend>หน้าแรกและโลโก้</legend>
@@ -274,13 +928,13 @@ footer{text-align:center;color:var(--muted);font-size:.95rem;padding:36px 20px 9
       </fieldset>
 
       <fieldset>
-        <legend>สื่อเพลง</legend>
+        <legend>ฐานที่ 1: สื่อเพลง (ป.6)</legend>
         <label for="a_song_status">สถานะการแสดงผล</label>
         <select id="a_song_status"><option value="ready">เผยแพร่แล้ว</option><option value="prep">อยู่ระหว่างจัดทำ</option></select>
         <label for="a_song_video">ลิงก์วิดีโอ YouTube หรือ Google Drive</label>
-        <input type="text" id="a_song_video" placeholder="https://...">
-        <label for="a_song_lyrics">เนื้อเพลง</label>
-        <textarea id="a_song_lyrics"></textarea>
+        <input type="text" id="a_song_video" placeholder="https://www.youtube.com/watch?v=... หรือลิงก์ Google Drive">
+        <label for="a_song_lyrics">เนื้อเพลง (แสดงคู่กับวิดีโอและในโหมดขยายเต็มจอ)</label>
+        <textarea id="a_song_lyrics" placeholder="พิมพ์เนื้อเพลงแต่ละท่อน..."></textarea>
         <label for="a_song_goal">จุดประสงค์การเรียนรู้</label>
         <textarea id="a_song_goal"></textarea>
         <label for="a_song_idea">แนวคิดการแต่งเพลง</label>
@@ -288,24 +942,24 @@ footer{text-align:center;color:var(--muted);font-size:.95rem;padding:36px 20px 9
       </fieldset>
 
       <fieldset>
-        <legend>สื่อทำมือ</legend>
+        <legend>ฐานที่ 2: สื่อมือสื่อใหญ่</legend>
         <label for="a_hand_status">สถานะการแสดงผล</label>
         <select id="a_hand_status"><option value="ready">เผยแพร่แล้ว</option><option value="prep">อยู่ระหว่างจัดทำ</option></select>
         <label for="a_hand_images">ลิงก์รูปถ่าย (บรรทัดละ 1 ลิงก์)</label>
-        <textarea id="a_hand_images"></textarea>
-        <label for="a_hand_reel">ลิงก์วิดีโอวิธีการเล่น (YouTube หรือ Google Drive)</label>
+        <textarea id="a_hand_images" placeholder="https://...&#10;https://..."></textarea>
+        <label for="a_hand_reel">ลิงก์วิดีโอสาธิต (ไม่บังคับ — ถ้าเว้นว่างจะซ่อนช่องวิดีโอให้อัตโนมัติ)</label>
         <input type="text" id="a_hand_reel" placeholder="https://...">
-        <label for="a_hand_howto">วิธีการเล่น (ข้อความ)</label>
+        <label for="a_hand_howto">วิธีการเล่น</label>
         <textarea id="a_hand_howto"></textarea>
         <label for="a_hand_materials">วัสดุอุปกรณ์</label>
         <textarea id="a_hand_materials"></textarea>
       </fieldset>
 
       <fieldset>
-        <legend>เกมเทคโนโลยี</legend>
+        <legend>ฐานที่ 3: เกมเทคโนโลยี ร้านค้า McDonald's (ป.2)</legend>
         <label for="a_game_status">สถานะการแสดงผล</label>
         <select id="a_game_status"><option value="ready">เผยแพร่แล้ว</option><option value="prep">อยู่ระหว่างจัดทำ</option></select>
-        <label for="a_game_url">ลิงก์เกม</label>
+        <label for="a_game_url">ลิงก์เข้าเล่นเกม</label>
         <input type="text" id="a_game_url" placeholder="https://...">
         <label for="a_game_cover">ลิงก์รูปหน้าปกเกม</label>
         <input type="text" id="a_game_cover" placeholder="https://...">
@@ -316,11 +970,25 @@ footer{text-align:center;color:var(--muted);font-size:.95rem;padding:36px 20px 9
       </fieldset>
 
       <fieldset>
-        <legend>แบบประเมินและความคิดเห็น</legend>
-        <label for="a_forms">ลิงก์แบบประเมิน Google Forms (ลงท้ายด้วย /viewform)</label>
+        <legend>แบบประเมินและความคิดเห็น (ฝังในหน้าเว็บได้)</legend>
+        <label for="a_forms">ลิงก์แบบประเมิน Google Forms (ใช้ลิงก์เต็มลงท้าย /viewform เพื่อฝังในเว็บได้)</label>
         <input type="text" id="a_forms" placeholder="https://docs.google.com/forms/d/e/.../viewform">
-        <label for="a_padlet">ลิงก์ Padlet สำหรับอาจารย์ผู้ประเมิน</label>
-        <input type="text" id="a_padlet" placeholder="https://padlet.com/...">
+        <label for="a_padlet">ลิงก์ Padlet สำหรับอาจารย์ (วางลิงก์ Padlet หรือโค้ด Embed ได้เลย)</label>
+        <input type="text" id="a_padlet" placeholder="https://padlet.com/... หรือ https://padlet.com/embed/...">
+      </fieldset>
+
+      <fieldset>
+        <legend>คณะผู้จัดทำ (เมนูพิเศษด้านล่าง)</legend>
+        <label for="a_team_status">การแสดงผลบนหน้าเว็บ</label>
+        <select id="a_team_status">
+          <option value="hide">ซ่อนไว้ก่อน (ยังไม่แสดง)</option>
+          <option value="show">แสดงบนหน้าเว็บและแถบเมนู</option>
+        </select>
+        <label for="a_team_members">รายชื่อคณะผู้จัดทำ (บรรทัดละ 1 คน — คั่นรหัสนักศึกษาด้วยเครื่องหมาย | ได้)</label>
+        <div class="hint">ตัวอย่าง: นายสมชาย ใจดี | 6704000001</div>
+        <textarea id="a_team_members" placeholder="ชื่อ-นามสกุล | รหัสนักศึกษา"></textarea>
+        <label for="a_team_note">หมายเหตุ / อาจารย์ประจำวิชา (ไม่บังคับ)</label>
+        <textarea id="a_team_note" placeholder="เช่น รายวิชา CEE3403 กิจกรรมการสอนคณิตศาสตร์สำหรับครูประถมศึกษา"></textarea>
       </fieldset>
 
       <p class="err" id="saveErr"></p>
@@ -333,9 +1001,9 @@ footer{text-align:center;color:var(--muted);font-size:.95rem;padding:36px 20px 9
 </div>
 
 <script>
-const PASSWORD = 'mathland';   // เปลี่ยนก่อนใช้งานจริง
-const API_URL = 'https://script.google.com/macros/s/AKfycbxigqnRH4lP0hK6QeTGSYDXzpoE9H9aBOv3rlM_z9Ew75m40rpm83fce77j9ko25wpi8Q/exec';            // วางลิงก์ Web App จาก Google Apps Script (Google Sheets) ที่นี่ ถ้าว่างจะเก็บในเครื่องนี้
-const KEY = 'mathland_cfg_v4';
+const PASSWORD = 'mathland';
+const API_URL = 'https://script.google.com/macros/s/AKfycbx_vqs6Q9KMA9jb5d_VwnR4AmMYAUlBdsfi-QNyrtDmfLSRVY9eBH_YDVD47a0_QKNPfA/exec';
+const KEY = 'mathland_cfg_v5';
 
 const DEFAULTS = {
   logo: '',
@@ -344,11 +1012,14 @@ const DEFAULTS = {
     hand:{status:'prep', images:'', reel:'', materials:'', howto:''},
     game:{status:'prep', url:'', cover:'', rules:'', skills:''}
   },
-  forms:'', padlet:''
+  forms:'', padlet:'',
+  team:{status:'hide', members:'', note:''}
 };
 
 let cfg = normalize(localStorage.getItem(KEY) ? JSON.parse(localStorage.getItem(KEY)) : null);
 let slideIdx = 0;
+let lyricSize = 17;
+let theaterLyricSize = 20;
 
 function normalize(s){
   s = s || {};
@@ -359,32 +1030,57 @@ function normalize(s){
       hand:{...DEFAULTS.bases.hand, ...s.bases?.hand},
       game:{...DEFAULTS.bases.game, ...s.bases?.game}
     },
-    forms: s.forms || '', padlet: s.padlet || ''
+    forms: s.forms || '',
+    padlet: s.padlet || '',
+    team: {...DEFAULTS.team, ...s.team}
   };
 }
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const safeUrl = u => /^https:\/\/\S+$/.test((u||'').trim()) ? u.trim() : '';
+
+function extractUrl(raw){
+  const t = (raw || '').trim();
+  const m = t.match(/src=["'](https:\/\/[^"']+)["']/i);
+  if(m) return safeUrl(m[1]);
+  return safeUrl(t);
+}
+
 const placeholder = (title, text) => `<div class="placeholder"><div><strong>${esc(title)}</strong>${esc(text)}</div></div>`;
-const soon = () => placeholder('อยู่ระหว่างจัดทำ', 'ข้อมูลกำลังจัดเตรียม กรุณากลับมาชมอีกครั้ง');
-const info = rows => rows.map(([k,v]) => `<div class="row"><b>${esc(k)}</b><span>${esc(v || 'ยังไม่มีข้อมูล')}</span></div>`).join('');
+const soon = () => placeholder('กำลังปรุงเมนูความสนุก...', 'สื่อชิ้นนี้อยู่ระหว่างจัดเตรียม กรุณากลับมาชมอีกครั้ง');
+const infoTiles = (rows, cls='') => rows.map(([k,v]) => `<div class="info-tile ${cls}"><b>${esc(k)}</b><span>${esc(v || 'ยังไม่มีข้อมูล')}</span></div>`).join('');
 
 function toEmbed(url){
   const u = safeUrl(url); if(!u) return null;
-  let m = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{11})/);
-  if(m) return `https://www.youtube.com/embed/${m[1]}`;
+  let m = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([\w-]{11})/);
+  if(m) return `https://www.youtube.com/embed/${m[1]}?rel=0`;
   m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
   if(m) return `https://drive.google.com/file/d/${m[1]}/preview`;
   return null;
 }
-function video(url){
+
+function toFormEmbed(url){
+  const u = safeUrl(url); if(!u) return null;
+  if(/forms\.gle\//i.test(u)) return null; // short link blocks iframe
+  try{
+    const parsed = new URL(u);
+    if(parsed.hostname.includes('docs.google.com') && parsed.pathname.includes('/forms/')){
+      parsed.searchParams.set('embedded', 'true');
+      return parsed.toString();
+    }
+  }catch(e){}
+  return u;
+}
+
+function videoHtml(url){
   const e = toEmbed(url);
   return e ? `<div class="frame"><iframe src="${e}" title="วิดีโอประกอบนิทรรศการ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>` : null;
 }
+
 function toast(msg){
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2400);
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2500);
 }
 function copy(text, ok){
   navigator.clipboard?.writeText(text).then(() => toast(ok), () => toast('คัดลอกไม่สำเร็จ'));
@@ -397,119 +1093,319 @@ function renderAll(){
   const logo = safeUrl(cfg.logo);
   $('logoBox').innerHTML = logo ? `<div class="logo-wrap"><img src="${esc(logo)}" alt="โลโก้นิทรรศการ"></div>` : '';
 
-  // Song: full-width video, info below, lyrics on demand
-  $('song-media').innerHTML = !ready('song') ? soon() : (video(b.song.video) || placeholder('ยังไม่มีวิดีโอ', 'กรุณาเพิ่มลิงก์ YouTube ในหน้าแอดมิน'));
-  $('song-info').innerHTML = `<div class="info-grid">${info([
+  // Dashboard Status Strip
+  $('dashGrid').innerHTML = [
+    {href:'#song', num:'01', cls:'n1', title:'เพลงการประมาณค่า', sub:'สื่อเพลง · ป.6', ok:ready('song')},
+    {href:'#hand', num:'02', cls:'n2', title:'สื่อมือสื่อใหญ่', sub:'สื่อทำมือ', ok:ready('hand')},
+    {href:'#game', num:'03', cls:'n3', title:'เกมร้านค้า McDonald\'s', sub:'เกมดิจิทัล · ป.2', ok:ready('game')},
+    {href:'#eval', num:'★', cls:'n1', title:'ประเมินผล & Padlet', sub:'ร่วมแสดงความคิดเห็น', ok:Boolean(safeUrl(cfg.forms) || extractUrl(cfg.padlet))}
+  ].map(d => `
+    <a class="dash-card" href="${d.href}">
+      <span class="menu-num ${d.cls}">${d.num}</span>
+      <span class="d-info"><b>${d.title}</b><small>${d.sub}</small></span>
+      <span class="status-chip ${d.ok?'ready':'prep'}">${d.ok?'พร้อมชม':'กำลังจัดทำ'}</span>
+    </a>`).join('');
+
+  // ---- BASE 1: SONG ----
+  const songEmbed = ready('song') ? toEmbed(b.song.video) : null;
+  $('song-media').innerHTML = !ready('song') ? soon()
+    : (videoHtml(b.song.video) || placeholder('ยังไม่มีวิดีโอเพลง', 'กรุณาเพิ่มลิงก์ YouTube หรือ Google Drive ในหน้าแอดมิน'));
+  $('songHeaderBtn').innerHTML = songEmbed
+    ? `<button class="btn btn-dark" type="button" id="openTheaterTopBtn" style="min-height:36px;padding:6px 14px;font-size:.86rem">ขยายเต็มจอ + เนื้อเพลง ⛶</button>`
+    : '';
+  const lyricsText = b.song.lyrics || 'ยังไม่มีเนื้อเพลง\n(สามารถเพิ่มเนื้อเพลงได้จากหน้าแอดมิน เพื่อใช้ร้องตามคู่กับวิดีโอ)';
+  $('song-lyrics').textContent = lyricsText;
+  $('song-lyrics').style.fontSize = lyricSize + 'px';
+  $('song-info').innerHTML = infoTiles([
     ['ระดับชั้นเป้าหมาย', 'ประถมศึกษาปีที่ 6'],
     ['จุดประสงค์การเรียนรู้', b.song.goal],
     ['แนวคิดการแต่งเพลง', b.song.idea]
-  ])}</div>`;
-  $('song-lyrics').textContent = b.song.lyrics || 'ยังไม่มีเนื้อเพลง';
+  ]);
 
-  // Hand-made
+  // ---- BASE 2: HANDMADE ----
   const imgs = (b.hand.images || '').split('\n').map(safeUrl).filter(Boolean);
+  const handVideo = ready('hand') ? videoHtml(b.hand.reel) : null;
+  const handGrid = $('handMediaGrid');
+  const videoCol = $('hand-video-col');
+
+  if(handVideo){
+    handGrid.classList.add('has-video');
+    videoCol.hidden = false;
+    $('hand-reel').innerHTML = handVideo;
+  }else{
+    handGrid.classList.remove('has-video');
+    videoCol.hidden = true;
+    $('hand-reel').innerHTML = '';
+  }
+
   const gal = $('hand-gallery');
   if(!ready('hand')) gal.innerHTML = soon();
-  else if(!imgs.length) gal.innerHTML = placeholder('ยังไม่มีรูปถ่าย', 'กรุณาเพิ่มลิงก์รูปในหน้าแอดมิน');
+  else if(!imgs.length) gal.innerHTML = placeholder('ยังไม่มีรูปถ่ายสื่อ', 'กรุณาเพิ่มลิงก์รูปภาพในหน้าแอดมิน');
   else{
     slideIdx = Math.min(slideIdx, imgs.length - 1);
     gal.innerHTML = `
       <div class="carousel"><div class="track" style="transform:translateX(-${slideIdx*100}%)">
-        ${imgs.map((u,i)=>`<div class="slide"><img src="${esc(u)}" alt="รูปถ่ายสื่อทำมือ ${i+1}" loading="lazy"></div>`).join('')}
+        ${imgs.map((u,i)=>`<div class="slide"><img src="${esc(u)}" data-zoom="${esc(u)}" alt="รูปถ่ายสื่อทำมือ ${i+1}" loading="lazy"></div>`).join('')}
       </div></div>
+      ${imgs.length > 1 ? `
       <div class="ctrl">
-        <button data-dir="-1" aria-label="ภาพก่อนหน้า">‹</button>
-        <div class="dots">${imgs.map((_,i)=>`<i class="${i===slideIdx?'on':''}"></i>`).join('')}</div>
-        <button data-dir="1" aria-label="ภาพถัดไป">›</button>
-      </div>`;
+        <button data-dir="-1" type="button" aria-label="ภาพก่อนหน้า">‹</button>
+        <div class="dots">${imgs.map((_,i)=>`<i data-dot="${i}" class="${i===slideIdx?'on':''}"></i>`).join('')}</div>
+        <button data-dir="1" type="button" aria-label="ภาพถัดไป">›</button>
+      </div>` : ''}`;
   }
-  $('hand-reel').innerHTML = !ready('hand') ? soon() : (video(b.hand.reel) || placeholder('ยังไม่มีวิดีโอ', 'กรุณาเพิ่มลิงก์วิดีโอวิธีการเล่นในหน้าแอดมิน'));
-  $('hand-info').innerHTML = `<div class="info-grid">${info([
-    ['วิธีการเล่น', b.hand.howto],
-    ['วัสดุอุปกรณ์', b.hand.materials]
-  ])}</div>`;
+  $('hand-info').innerHTML = infoTiles([
+    ['วิธีการเล่นและนำไปใช้สอน', b.hand.howto],
+    ['วัสดุอุปกรณ์ที่ใช้', b.hand.materials]
+  ], 't-orange');
 
-  // Game: cover image + direct play link + visible URL
+  // ---- BASE 3: GAME ----
   const gurl = safeUrl(b.game.url), cover = safeUrl(b.game.cover);
   $('game-media').innerHTML = !ready('game') ? soon()
-    : cover ? `<img class="cover" src="${esc(cover)}" alt="รูปหน้าปกเกมร้านค้า McDonald's">`
-    : placeholder('ยังไม่มีรูปหน้าปก', 'กรุณาเพิ่มลิงก์รูปหน้าปกเกมในหน้าแอดมิน');
-  $('game-action').innerHTML = (ready('game') && gurl)
-    ? `<a class="btn btn-red" href="${esc(gurl)}" target="_blank" rel="noopener">เข้าเล่นเกม (Play Now)</a>
-       <div class="linkbox"><small>ลิงก์เกม</small>${esc(gurl)}</div>
-       <div class="btn-row"><button class="btn btn-line" id="gameCopy">คัดลอกลิงก์เกม</button></div>`
-    : `<button class="btn btn-red" disabled>เข้าเล่นเกม (Play Now)</button>
-       <p style="color:var(--muted);margin-top:12px">ลิงก์เกมจะแสดงเมื่อเผยแพร่แล้ว</p>`;
-  $('game-info').innerHTML = `<div class="info-grid">${info([
-    ['กติกาการเล่น', b.game.rules],
-    ['ทักษะที่ผู้เรียนได้รับ', b.game.skills]
-  ])}</div>`;
+    : cover ? `<div class="game-cover-wrap"><span class="game-badge-float">ป.2 · บวกไม่เกิน 1,000</span><img class="cover" src="${esc(cover)}" alt="รูปหน้าปกเกมร้านค้า McDonald's"></div>`
+    : placeholder('ยังไม่มีรูปหน้าปกเกม', 'กรุณาเพิ่มลิงก์รูปหน้าปกเกมในหน้าแอดมิน');
 
-  // Evaluation
+  $('game-action').innerHTML = (ready('game') && gurl)
+    ? `<h3 style="font-size:1.15rem;margin-bottom:6px">พร้อมเปิดร้านรับออเดอร์แล้ว!</h3>
+       <p style="font-size:.92rem;color:var(--muted);margin-bottom:16px">กดปุ่มด้านล่างเพื่อเข้าสู่หน้าเกมร้านค้า McDonald's</p>
+       <a class="btn-play-big" href="${esc(gurl)}" target="_blank" rel="noopener">เข้าเล่นเกม (Play Now) →</a>
+       <div class="linkbox"><small>ลิงก์เกม</small><a href="${esc(gurl)}" target="_blank" rel="noopener">${esc(gurl)}</a></div>
+       <div class="btn-row"><button class="btn btn-line" type="button" id="gameCopy">คัดลอกลิงก์เกม</button></div>`
+    : `<h3 style="font-size:1.15rem;margin-bottom:6px">เกมร้านค้า McDonald's</h3>
+       <p style="font-size:.92rem;color:var(--muted);margin-bottom:16px">ปุ่มเข้าเล่นเกมจะเปิดใช้งานเมื่อเผยแพร่ผลงานแล้ว</p>
+       <button class="btn-play-big" type="button" disabled>เข้าเล่นเกม (ยังไม่เปิดให้เล่น)</button>`;
+
+  $('game-info').innerHTML = infoTiles([
+    ['กติกาการเล่นเบื้องต้น', b.game.rules],
+    ['ทักษะที่ผู้เรียนได้รับ', b.game.skills]
+  ], 't-red');
+
+  // ---- SECTION 4: EVALUATION (EMBEDDED FORMS + PADLET) ----
   const fUrl = safeUrl(cfg.forms);
-  $('eval-public').innerHTML = `
-    <h3 class="sub" style="margin-top:0">แบบประเมินความพึงพอใจ</h3>
-    <p>กรุณาสละเวลาประเมินความพึงพอใจต่อนิทรรศการ ใช้เวลาไม่นาน</p>
-    ${fUrl ? `
-      <div class="linkbox"><small>ลิงก์แบบประเมิน</small>${esc(fUrl)}</div>
-      <div class="btn-row">
-        <a class="btn btn-red" href="${esc(fUrl)}" target="_blank" rel="noopener">เปิดแบบประเมิน</a>
-        <button class="btn btn-line" id="formCopy">คัดลอกลิงก์</button>
+  const fEmbed = toFormEmbed(fUrl);
+  $('formHeadBtns').innerHTML = fUrl
+    ? `<div style="display:flex;gap:8px;flex-wrap:wrap">
+         <a class="btn btn-red" href="${esc(fUrl)}" target="_blank" rel="noopener" style="min-height:38px;padding:6px 14px;font-size:.88rem">เปิดหน้าต่างใหม่ ↗</a>
+         <button class="btn btn-line" type="button" id="formCopy" style="min-height:38px;padding:6px 14px;font-size:.88rem">คัดลอกลิงก์</button>
+       </div>` : '';
+
+  $('eval-public').innerHTML = fUrl ? `
+    <div class="eval-top-split">
+      <div>
+        <p style="margin-bottom:8px">สามารถทำแบบประเมินความพึงพอใจได้ทันทีจากกรอบด้านล่าง หรือสแกน QR Code / กดลิงก์เพื่อเปิดบนอุปกรณ์อื่น</p>
+        <div class="linkbox"><small>URL แบบประเมินความพึงพอใจ</small><a href="${esc(fUrl)}" target="_blank" rel="noopener">${esc(fUrl)}</a></div>
       </div>
-      <div class="qr"><div id="qrBox"></div><span>สแกนด้วยกล้องมือถือเพื่อเปิดแบบประเมิน</span></div>`
-    : `<p style="color:var(--muted)">ยังไม่ได้ตั้งค่าลิงก์แบบประเมิน</p>`}`;
+      <div class="qr"><div id="qrBox"></div><span>สแกนเพื่อทำแบบประเมิน</span></div>
+    </div>
+    ${fEmbed ? `
+      <div class="embed-box">
+        <iframe src="${esc(fEmbed)}" title="แบบประเมินความพึงพอใจ" loading="lazy">กำลังโหลดแบบประเมิน...</iframe>
+        <div class="embed-note">
+          <span>หากแบบฟอร์มไม่แสดงผล สามารถกดปุ่มเปิดหน้าต่างใหม่ได้ทันที</span>
+          <a href="${esc(fUrl)}" target="_blank" rel="noopener" style="color:var(--red);font-weight:600">เปิดแบบประเมินเต็มหน้าจอ ↗</a>
+        </div>
+      </div>` : `
+      <div class="placeholder" style="aspect-ratio:auto;min-height:150px">
+        <div><strong>ลิงก์สั้น forms.gle ไม่รองรับการฝังในหน้าเว็บ</strong>กรุณาใช้ลิงก์เต็มที่ลงท้ายด้วย <code>/viewform</code> ในหน้าแอดมิน หรือกดปุ่มด้านบนเพื่อเปิดทำแบบประเมินค่ะ</div>
+      </div>`}`
+    : `<p style="color:var(--muted)">ยังไม่ได้ตั้งค่าลิงก์แบบประเมินความพึงพอใจในหน้าแอดมิน</p>`;
+
   if(fUrl){
     try{
       const qr = qrcode(0, 'M'); qr.addData(fUrl); qr.make();
-      $('qrBox').innerHTML = qr.createImgTag(5, 4);
+      $('qrBox').innerHTML = qr.createImgTag(4, 3);
       $('qrBox').querySelector('img').alt = 'QR Code แบบประเมินความพึงพอใจ';
-    }catch(e){ $('qrBox').textContent = 'ไม่สามารถสร้าง QR Code ได้'; }
+    }catch(e){ $('qrBox').textContent = 'สร้าง QR ไม่ได้'; }
   }
-  const pUrl = safeUrl(cfg.padlet);
-  $('padlet-box').innerHTML = pUrl
-    ? `<div class="btn-row" style="margin-top:20px"><a class="btn btn-gold" href="${esc(pUrl)}" target="_blank" rel="noopener">เปิดหน้าความคิดเห็น</a></div>`
-    : `<p style="color:var(--muted);margin-top:14px">ยังไม่ได้ตั้งค่าลิงก์ Padlet</p>`;
+
+  // Padlet Embedded
+  const pUrl = extractUrl(cfg.padlet);
+  $('padletHeadBtns').innerHTML = pUrl
+    ? `<a class="btn btn-gold" href="${esc(pUrl)}" target="_blank" rel="noopener" style="min-height:38px;padding:6px 14px;font-size:.88rem">เปิด Padlet เต็มหน้าจอ ↗</a>`
+    : '';
+  $('padlet-box').innerHTML = pUrl ? `
+    <p style="margin-bottom:14px;color:var(--muted)">อาจารย์ผู้ประเมินสามารถพิมพ์ข้อเสนอแนะบนกระดาน Padlet ด้านล่างได้โดยตรง หรือกดปุ่มสีเหลืองมุมขวาบนเพื่อเปิดเต็มจอแท็บเล็ต</p>
+    <div class="embed-box padlet-embed">
+      <iframe src="${esc(pUrl)}" title="กระดานแสดงความคิดเห็น Padlet" allow="camera;microphone;geolocation;clipboard-write" loading="lazy"></iframe>
+      <div class="embed-note">
+        <span>หมายเหตุ: หากกระดานไม่โหลด ให้ใช้ลิงก์แบบ Embed (<code>padlet.com/embed/...</code>) หรือกดเปิดเต็มหน้าจอ</span>
+        <a href="${esc(pUrl)}" target="_blank" rel="noopener" style="color:var(--red);font-weight:600">เปิดบน Padlet ↗</a>
+      </div>
+    </div>`
+    : `<p style="color:var(--muted)">ยังไม่ได้ตั้งค่าลิงก์ Padlet ในหน้าแอดมิน</p>`;
+
+  // ---- SECTION 5: TEAM / CREDITS (Hidden by default unless enabled in Admin) ----
+  const showTeam = cfg.team.status === 'show';
+  $('team').hidden = !showTeam;
+  $('navTeam').hidden = !showTeam;
+  $('entranceTeamWrap').innerHTML = showTeam
+    ? `<button class="entrance-team-btn" type="button" data-jump="#team">ดูรายชื่อคณะผู้จัดทำ →</button>`
+    : '';
+
+  if(showTeam){
+    const lines = (cfg.team.members || '').split('\n').map(l => l.trim()).filter(Boolean);
+    const cards = lines.length
+      ? `<div class="team-grid">${lines.map((line, i) => {
+          const [name, sub] = line.split('|').map(x => x.trim());
+          return `<div class="member-card">
+            <span class="member-num">${i + 1}</span>
+            <div class="member-info"><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+          </div>`;
+        }).join('')}</div>`
+      : `<p style="color:var(--muted)">ยังไม่ได้กรอกรายชื่อคณะผู้จัดทำในหน้าแอดมิน</p>`;
+    const note = cfg.team.note ? `<div class="team-note">${esc(cfg.team.note)}</div>` : '';
+    $('team-body').innerHTML = cards + note;
+  }
 }
 
-/* Delegated events */
+/* ================= NAVIGATION & ENTRANCE ================= */
+function enterExhibition(targetSelector){
+  const en = $('entrance');
+  en.classList.add('hide');
+  $('main').classList.add('show');
+  setTimeout(() => {
+    en.style.display = 'none';
+    if(targetSelector){
+      const el = document.querySelector(targetSelector);
+      if(el) el.scrollIntoView({behavior:'smooth'});
+    }else{
+      window.scrollTo({top:0, behavior:'instant'});
+    }
+  }, 450);
+}
+
+$('enterBtn').onclick = () => enterExhibition();
+$('backEntranceBtn').onclick = () => {
+  const en = $('entrance');
+  en.style.display = 'flex';
+  requestAnimationFrame(() => en.classList.remove('hide'));
+};
+
+/* ================= SING-ALONG THEATER MODE ================= */
+function openTheater(){
+  const b = cfg.bases.song;
+  const embed = b.status === 'ready' ? toEmbed(b.video) : null;
+  $('theaterVideo').innerHTML = embed
+    ? `<iframe src="${embed}" title="เพลงการประมาณค่า เต็มจอ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+    : `<div style="text-align:center;color:#CBBFB5;padding:24px"><strong style="color:var(--gold);display:block;font-family:Mitr;font-size:1.2rem;margin-bottom:6px">ยังไม่มีวิดีโอเพลง</strong>สามารถอ่านเนื้อเพลงด้านข้างหรือเพิ่มลิงก์วิดีโอในหน้าแอดมิน</div>`;
+  $('theaterLyrics').textContent = b.lyrics || 'ยังไม่มีเนื้อเพลง';
+  $('theaterLyrics').style.fontSize = theaterLyricSize + 'px';
+  // Temporarily clear main iframe so audio doesn't play twice
+  if(embed) $('song-media').innerHTML = placeholder('กำลังเล่นในโหมดเต็มจอ', 'ปิดหน้าต่างเต็มจอเพื่อกลับมาเล่นในหน้านี้');
+  $('theaterModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeTheater(){
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  $('theaterVideo').innerHTML = '';
+  $('theaterModal').classList.remove('open');
+  document.body.style.overflow = '';
+  renderAll();
+}
+
+$('openTheaterBtn').onclick = openTheater;
+$('closeTheaterBtn').onclick = closeTheater;
+$('nativeFsBtn').onclick = () => {
+  const el = $('theaterModal');
+  if(!document.fullscreenElement) el.requestFullscreen?.().catch(() => toast('เบราว์เซอร์นี้ไม่รองรับการขยายเต็มหน้าจออัตโนมัติ'));
+  else document.exitFullscreen?.();
+};
+
+/* ================= DELEGATED CLICKS ================= */
 document.addEventListener('click', e => {
+  if(e.target.id === 'openTheaterTopBtn'){ openTheater(); return; }
+
+  const jump = e.target.closest('[data-jump]');
+  if(jump){ enterExhibition(jump.dataset.jump); return; }
+
   const dir = e.target.closest('[data-dir]');
   if(dir){
     const n = (cfg.bases.hand.images || '').split('\n').filter(safeUrl).length;
     if(n){ slideIdx = (slideIdx + Number(dir.dataset.dir) + n) % n; renderAll(); }
     return;
   }
+  const dot = e.target.closest('[data-dot]');
+  if(dot){ slideIdx = Number(dot.dataset.dot); renderAll(); return; }
+
+  const zoom = e.target.closest('[data-zoom]');
+  if(zoom){
+    $('lightboxImg').src = zoom.dataset.zoom;
+    $('lightbox').classList.add('open');
+    return;
+  }
+
+  const fBtn = e.target.closest('[data-font]');
+  if(fBtn){
+    lyricSize = Math.max(13, Math.min(30, lyricSize + Number(fBtn.dataset.font)));
+    $('song-lyrics').style.fontSize = lyricSize + 'px';
+    return;
+  }
+  const tfBtn = e.target.closest('[data-tfont]');
+  if(tfBtn){
+    theaterLyricSize = Math.max(15, Math.min(38, theaterLyricSize + Number(tfBtn.dataset.tfont)));
+    $('theaterLyrics').style.fontSize = theaterLyricSize + 'px';
+    return;
+  }
+
   if(e.target.id === 'gameCopy') copy(safeUrl(cfg.bases.game.url), 'คัดลอกลิงก์เกมแล้ว');
   if(e.target.id === 'formCopy') copy(safeUrl(cfg.forms), 'คัดลอกลิงก์แบบประเมินแล้ว');
 });
 
-/* Entrance */
-$('enterBtn').onclick = () => {
-  const en = $('entrance');
-  en.classList.add('hide');
-  $('main').classList.add('show');
-  setTimeout(() => { en.style.display = 'none'; }, 450);
-};
+$('lightbox').onclick = () => $('lightbox').classList.remove('open');
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if($('theaterModal').classList.contains('open')) closeTheater();
+    $('lightbox').classList.remove('open');
+  }
+});
 
-/* Database: Google Sheets via Apps Script (if API_URL set), otherwise this browser */
+/* Active nav highlight on scroll */
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if(en.isIntersecting){
+      document.querySelectorAll('#mainNav a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+      });
+    }
+  });
+}, {rootMargin:'-30% 0px -55% 0px'});
+['song','hand','game','eval','team'].forEach(id => {
+  const el = $(id); if(el) navObserver.observe(el);
+});
+
+/* ================= DATABASE (GOOGLE SHEETS APPS SCRIPT) ================= */
 async function loadRemote(){
   if(!API_URL) return;
   try{
     const r = await fetch(API_URL, {cache:'no-store'});
     const j = await r.json();
-    if(j && Object.keys(j).length){ cfg = normalize(j); localStorage.setItem(KEY, JSON.stringify(cfg)); renderAll(); }
-  }catch(e){ /* ใช้ข้อมูลที่เก็บในเครื่องแทน */ }
+    if(j && !j.error && Object.keys(j).length){
+      cfg = normalize(j);
+      localStorage.setItem(KEY, JSON.stringify(cfg));
+      renderAll();
+    }
+  }catch(e){}
 }
+
 async function saveConfig(next){
   if(API_URL){
-    const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({password:PASSWORD, cfg:next})});
-    const j = await r.json();
-    if(!j.ok) throw new Error('remote');
+    const r = await fetch(API_URL, {
+      method:'POST',
+      redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({password:PASSWORD, cfg:next})
+    });
+    const text = await r.text();
+    let j;
+    try{ j = JSON.parse(text); }
+    catch{ throw new Error('ไม่ได้รับ JSON (ตรวจสอบลิงก์ /exec หรือสิทธิ์ทุกคน)'); }
+    if(!j.ok) throw new Error(j.error || 'สคริปต์ปฏิเสธการบันทึก');
   }
   localStorage.setItem(KEY, JSON.stringify(next));
 }
 
-/* Admin */
+/* ================= ADMIN ================= */
 function openAdmin(){
   $('adminModal').classList.add('open');
   $('loginView').hidden = false; $('adminView').hidden = true;
@@ -526,8 +1422,12 @@ function fillAdmin(){
   $('a_game_status').value = b.game.status; $('a_game_url').value = b.game.url; $('a_game_cover').value = b.game.cover;
   $('a_game_rules').value = b.game.rules; $('a_game_skills').value = b.game.skills;
   $('a_forms').value = cfg.forms; $('a_padlet').value = cfg.padlet;
+  $('a_team_status').value = cfg.team.status;
+  $('a_team_members').value = cfg.team.members;
+  $('a_team_note').value = cfg.team.note;
   $('saveErr').textContent = '';
 }
+
 $('gearBtn').onclick = openAdmin;
 $('loginCancel').onclick = closeAdmin;
 $('adminClose').onclick = closeAdmin;
@@ -537,12 +1437,14 @@ $('loginBtn').onclick = () => {
   if($('pw').value === PASSWORD){ fillAdmin(); $('loginView').hidden = true; $('adminView').hidden = false; }
   else $('pwErr').textContent = 'รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง';
 };
+
 $('saveBtn').onclick = async () => {
-  const forms = $('a_forms').value.trim(), padlet = $('a_padlet').value.trim(), logo = $('a_logo').value.trim();
+  const forms = $('a_forms').value.trim(), padletRaw = $('a_padlet').value.trim(), logo = $('a_logo').value.trim();
+  const padlet = extractUrl(padletRaw);
   const errs = [];
   if(logo && !safeUrl(logo)) errs.push('ลิงก์โลโก้ต้องขึ้นต้นด้วย https://');
   if(forms && !safeUrl(forms)) errs.push('ลิงก์ Google Forms ต้องขึ้นต้นด้วย https://');
-  if(padlet && !safeUrl(padlet)) errs.push('ลิงก์ Padlet ต้องขึ้นต้นด้วย https://');
+  if(padletRaw && !padlet) errs.push('ลิงก์ Padlet ต้องขึ้นต้นด้วย https:// หรือเป็นโค้ด Embed ที่มี https://');
   if(forms && /\/edit/.test(forms)) errs.push('ควรใช้ลิงก์ผู้ตอบ (ลงท้ายด้วย /viewform) ไม่ใช่ลิงก์แก้ไข');
   if(errs.length){ $('saveErr').textContent = errs.join(' · '); return; }
 
@@ -556,14 +1458,19 @@ $('saveBtn').onclick = async () => {
       game:{status:$('a_game_status').value, url:$('a_game_url').value.trim(), cover:$('a_game_cover').value.trim(),
             rules:$('a_game_rules').value, skills:$('a_game_skills').value}
     },
-    forms, padlet
+    forms, padlet,
+    team:{
+      status:$('a_team_status').value,
+      members:$('a_team_members').value,
+      note:$('a_team_note').value
+    }
   });
   $('saveBtn').disabled = true;
   try{
     await saveConfig(next);
     cfg = next; renderAll(); closeAdmin(); toast('บันทึกการตั้งค่าแล้ว');
   }catch(e){
-    $('saveErr').textContent = 'บันทึกไปยังฐานข้อมูลไม่สำเร็จ ตรวจสอบลิงก์ Web App แล้วลองอีกครั้ง';
+    $('saveErr').textContent = 'บันทึกไม่สำเร็จ: ' + e.message;
   }finally{ $('saveBtn').disabled = false; }
 };
 
