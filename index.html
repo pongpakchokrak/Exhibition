@@ -320,7 +320,7 @@ section{padding:42px 0;scroll-margin-top:86px}
 }
 .info-tile span{
   display:block;white-space:pre-line;font-family:'Sarabun',sans-serif;
-  font-size:1.05rem;line-height:1.8;color:var(--ink);
+  font-size:var(--info-size, 17px);line-height:1.8;color:var(--ink);
 }
 
 /* Media Frames */
@@ -1079,9 +1079,19 @@ footer{
       <h2>จัดการข้อมูลนิทรรศการ (Admin)</h2>
 
       <fieldset>
-        <legend>หน้าแรกและโลโก้</legend>
+        <legend>ตั้งค่าทั่วไปและโลโก้</legend>
         <label for="a_logo">ลิงก์โลโก้ (PNG หรือ SVG พื้นหลังโปร่งใส)</label>
         <input type="text" id="a_logo" placeholder="https://...">
+        <label for="a_info_size">ขนาดตัวอักษรคำอธิบายในการ์ดข้อมูลทั้งเว็บ (ไม่รวมหัวข้อ)</label>
+        <select id="a_info_size">
+          <option value="14">14 px (เล็ก)</option>
+          <option value="15">15 px (ค่อนข้างเล็ก)</option>
+          <option value="16">16 px (กำลังดี)</option>
+          <option value="17">17 px (ปกติ · ค่าเริ่มต้น)</option>
+          <option value="18">18 px (ใหญ่ขึ้นเล็กน้อย)</option>
+          <option value="20">20 px (ใหญ่)</option>
+          <option value="22">22 px (ใหญ่มาก)</option>
+        </select>
       </fieldset>
 
       <fieldset>
@@ -1164,6 +1174,7 @@ const KEY = 'mathland_cfg_v5';
 
 const DEFAULTS = {
   logo: '',
+  infoSize: '17',
   bases: {
     song:{status:'prep', video:'', lyrics:'', goal:'', idea:''},
     hand:{status:'prep', images:'', reel:'', materials:'', howto:''},
@@ -1182,6 +1193,7 @@ function normalize(s){
   s = s || {};
   return {
     logo: s.logo || '',
+    infoSize: String(s.infoSize || '17'),
     bases:{
       song:{...DEFAULTS.bases.song, ...s.bases?.song},
       hand:{...DEFAULTS.bases.hand, ...s.bases?.hand},
@@ -1245,6 +1257,10 @@ function copy(text, ok){
 
 function renderAll(){
   const b = cfg.bases, ready = k => b[k].status === 'ready';
+
+  // Info card description font size
+  const size = Math.max(12, Math.min(28, Number(cfg.infoSize) || 17));
+  document.documentElement.style.setProperty('--info-size', size + 'px');
 
   // Logo on entrance
   const logo = safeUrl(cfg.logo);
@@ -1615,6 +1631,7 @@ function closeAdmin(){ $('adminModal').classList.remove('open'); }
 function fillAdmin(){
   const b = cfg.bases;
   $('a_logo').value = cfg.logo;
+  $('a_info_size').value = cfg.infoSize || '17';
   $('a_song_status').value = b.song.status; $('a_song_video').value = b.song.video;
   $('a_song_lyrics').value = b.song.lyrics; $('a_song_goal').value = b.song.goal; $('a_song_idea').value = b.song.idea;
   $('a_hand_status').value = b.hand.status; $('a_hand_images').value = b.hand.images; $('a_hand_reel').value = b.hand.reel;
@@ -1653,6 +1670,7 @@ $('saveBtn').onclick = async () => {
 
   const next = normalize({
     logo,
+    infoSize: $('a_info_size').value,
     bases:{
       song:{status:$('a_song_status').value, video:$('a_song_video').value.trim(), lyrics:$('a_song_lyrics').value,
             goal:$('a_song_goal').value, idea:$('a_song_idea').value},
