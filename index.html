@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>McDonald's Math Land | นิทรรศการสื่อการสอนคณิตศาสตร์ออนไลน์</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 29C8 15 18 8 32 8s24 7 24 21H8z' fill='%23FF9F1C' stroke='%231E1614' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='17' r='2' fill='%23FFF8EC'/%3E%3Ccircle cx='32' cy='14' r='2' fill='%23FFF8EC'/%3E%3Ccircle cx='40' cy='18' r='2' fill='%23FFF8EC'/%3E%3Cpath d='M6 34c4-3 8 3 13 0s9 3 13 0 8 3 13 0 9 3 13 0' stroke='%2322C55E' stroke-width='5.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M10 38h44l-4 6H14l-4-6z' fill='%23FFC72C' stroke='%231E1614' stroke-width='3' stroke-linejoin='round'/%3E%3Crect x='7' y='41' width='50' height='9' rx='4.5' fill='%237F3F27' stroke='%231E1614' stroke-width='3.5'/%3E%3Cpath d='M10 50h44v2c0 4-3 7-7 7H17c-4 0-7-3-7-7v-2z' fill='%23FF9F1C' stroke='%231E1614' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="claude:search" content="นิทรรศการสื่อการสอนคณิตศาสตร์ออนไลน์ สำหรับนักศึกษาครูประถม มีเพลงการประมาณค่า สื่อทำมือ เกมร้านค้าหาผลบวก พร้อมแบบประเมินความพึงพอใจ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -337,16 +338,34 @@ section{padding:42px 0;scroll-margin-top:86px}
 
 /* Station 1: Song + Live Lyrics Side-by-Side */
 .song-stage{display:grid;gap:20px;grid-template-columns:1fr}
-@media(min-width:920px){.song-stage{grid-template-columns:1.45fr 1fr;align-items:stretch}}
-
 .lyrics-card{
   display:flex;flex-direction:column;background:#FFFDF9;color:var(--ink);
   border:var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);
-  min-height:320px;max-height:460px;transition:background .2s,color .2s;
+  min-height:280px;max-height:380px;transition:background .2s,color .2s;
+}
+@media(min-width:920px){
+  .song-stage{
+    grid-template-columns:1.45fr 1fr;
+    align-items:start;
+    position:relative;
+  }
+  #song-media{
+    grid-column:1;
+    grid-row:1;
+  }
+  .song-stage > .lyrics-card{
+    grid-column:2;
+    grid-row:1;
+    position:absolute;
+    inset:0;
+    min-height:0;
+    max-height:none;
+  }
 }
 .lyrics-head{
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
   padding:12px 16px;background:var(--tint);border-bottom:2px solid var(--ink);
+  flex-shrink:0;
 }
 .lyrics-head b{font-family:'Mitr',sans-serif;color:var(--red-d);font-size:.98rem}
 .lyrics-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -357,7 +376,7 @@ section{padding:42px 0;scroll-margin-top:86px}
 }
 .mini-btn:hover{background:var(--gold);color:var(--ink)}
 .lyrics-scroll{
-  flex:1;overflow-y:auto;padding:18px 20px;
+  flex:1;min-height:0;overflow-y:auto;padding:18px 20px;
   font-size:1.05rem;line-height:1.95;white-space:pre-wrap;
   scrollbar-color:var(--red) var(--tint);
 }
@@ -1380,6 +1399,38 @@ function renderAll(){
     $('team-body').innerHTML = cards + note;
   }
 }
+
+/* ================= CLICK SOUND (WEB AUDIO) ================= */
+let audioCtx = null;
+function playClickSound(){
+  try{
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    if(!audioCtx) audioCtx = new AudioCtx();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(620, now);
+    osc.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+
+    gain.gain.setValueAtTime(0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  }catch(e){}
+}
+
+document.addEventListener('click', e => {
+  const target = e.target.closest('button, a, .menu-item, .dash-card, .dots i, [data-zoom], select');
+  if(target && !target.disabled) playClickSound();
+});
 
 /* ================= NAVIGATION & ENTRANCE ================= */
 function enterExhibition(targetSelector){
