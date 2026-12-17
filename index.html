@@ -217,7 +217,7 @@ header{
   padding-top:env(safe-area-inset-top,0px);
 }
 .bar{
-  max-width:100%;margin:0 auto;display:flex;align-items:center;
+  max-width:1400px;margin:0 auto;display:flex;align-items:center;
   justify-content:space-between;gap:12px 18px;
   padding:12px clamp(14px, 2vw, 28px);flex-wrap:nowrap;
 }
@@ -267,10 +267,10 @@ nav a.active{background:var(--gold);border-color:var(--ink);box-shadow:2px 2px 0
 #main.show{display:block;animation:fade .45s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(14px, 2vw, 28px)}
 
 /* Top Exhibition Dashboard Strip */
-.wrap.dash-strip{max-width:100%;padding:22px clamp(14px, 2vw, 28px) 8px}
+.wrap.dash-strip{padding:22px clamp(14px, 2vw, 28px) 8px}
 .dash-grid{display:grid;gap:12px;grid-template-columns:1fr}
 .dash-card{
   display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);
