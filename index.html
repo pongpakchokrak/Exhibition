@@ -1400,7 +1400,7 @@ function renderAll(){
     {href:'#game', num:'03', cls:'n3', title:'เกมร้านค้า McDonald\'s', sub:'เกมดิจิทัล · ป.2', ok:ready('game')},
     ...(showPlan ? [{href:'#plan', num:'PDF', cls:'n4', title:'แผนการจัดการเรียนรู้', sub:'เอกสารประกอบการสอน', ok:cfg.plan.status === 'ready' && planItems.length > 0}] : []),
     {href:'#eval', num:'★', cls:'n1', title:'ประเมินผล & Padlet', sub:'ร่วมแสดงความคิดเห็น', ok:Boolean(safeUrl(cfg.forms) || extractUrl(cfg.padlet))}
-  ].map(d => ``
+  ].map(d => `
     <a class="dash-card" href="${d.href}">
       <span class="menu-num ${d.cls}">${d.num}</span>
       <span class="d-info"><b>${d.title}</b><small>${d.sub}</small></span>
