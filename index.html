@@ -186,6 +186,7 @@ img{max-width:100%}
 .n1{background:var(--gold);color:var(--ink)}
 .n2{background:var(--orange);color:#fff}
 .n3{background:var(--red);color:#fff}
+.n4{background:var(--green);color:#fff}
 .menu-text{flex:1;min-width:0}
 .menu-text b{display:block;font-family:'Mitr',sans-serif;font-size:1rem;line-height:1.25}
 .menu-text small{display:block;font-size:.86rem;color:var(--muted)}
@@ -286,6 +287,7 @@ section{padding:42px 0;scroll-margin-top:86px}
 .kiosk-bar.bar-gold{background:var(--gold);color:var(--ink)}
 .kiosk-bar.bar-orange{background:var(--orange);color:#fff}
 .kiosk-bar.bar-red{background:var(--red);color:#fff}
+.kiosk-bar.bar-green{background:var(--green);color:#fff}
 .kiosk-bar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .kiosk-num{
   background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;
@@ -525,6 +527,26 @@ section{padding:42px 0;scroll-margin-top:86px}
 }
 .embed-box iframe{width:100%;height:640px;border:0;display:block}
 .embed-box.padlet-embed iframe{height:580px}
+.embed-box.pdf-embed iframe{height:680px}
+@media (max-width:520px){.embed-box.pdf-embed iframe{height:500px}}
+
+.plan-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.plan-tab{
+  background:var(--cream);color:var(--ink);border:2px solid var(--ink);
+  border-radius:12px;padding:8px 16px;font-family:'Mitr',sans-serif;
+  font-size:.92rem;font-weight:500;cursor:pointer;box-shadow:2px 2px 0 var(--ink);
+  transition:transform .12s,background .12s;
+}
+.plan-tab:hover{background:var(--tint)}
+.plan-tab.active{background:var(--green);color:#fff}
+.plan-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;margin-bottom:14px;
+}
+.plan-bar b{font-family:'Mitr',sans-serif;font-size:1.05rem}
+.upload-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.modal input[type=file]{width:100%;font:inherit;font-size:.9rem;color:var(--ink)}
+.upload-note{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.55}
 .embed-note{
   padding:10px 14px;background:var(--cream);border-top:1.5px solid var(--line);
   font-size:.86rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
@@ -681,11 +703,13 @@ footer{
     color:#1E1614;
   }
 
-  /* คงแถบหัวสีเข้มสนิท */
-  .board-head,.kiosk-bar:not(.bar-gold):not(.bar-orange):not(.bar-red),
+   /* คงแถบหัวสีเข้มสนิท */
+  .board-head,.kiosk-bar:not(.bar-gold):not(.bar-orange):not(.bar-red):not(.bar-green),
   .eval-card-head.head-teacher,.btn-dark,.toast{
     background:#100C0B;
   }
+  .plan-tab:not(.active){background:#2B221F;color:var(--ink);border-color:#4F3E38}
+  .plan-tab:not(.active):hover{background:#382B26}
   .btn-dark,.toast{color:var(--gold)}
 
   /* ปรับกล่องและการ์ดที่เคยเป็นสีขาวล้วน */
@@ -856,6 +880,7 @@ footer{
         <a href="#song">01 สื่อเพลง</a>
         <a href="#hand">02 สื่อทำมือ</a>
         <a href="#game">03 เกมดิจิทัล</a>
+        <a href="#plan" id="navPlan">แผนการสอน</a>
         <a href="#eval">ประเมินผล</a>
         <a href="#team" id="navTeam" hidden>คณะผู้จัดทำ</a>
       </nav>
@@ -965,7 +990,33 @@ footer{
             <div class="game-cta-box" id="game-action"></div>
           </div>
 
-          <div class="info-cards" id="game-info"></div>
+                    <div class="info-cards" id="game-info"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESSON PLAN (PDF) -->
+  <section id="plan">
+    <div class="wrap">
+      <div class="kiosk-box">
+        <div class="kiosk-bar bar-green">
+          <div class="kiosk-bar-left">
+            <span class="kiosk-num">PDF</span>
+            <span class="kiosk-bar-title">เอกสารประกอบ · แผนการจัดการเรียนรู้</span>
+          </div>
+          <div id="planHeaderBtn"></div>
+        </div>
+        <div class="kiosk-body">
+          <div class="sec-intro">
+            <div>
+              <h2>แผนการจัดการเรียนรู้</h2>
+              <p>อ่านแผนการจัดการเรียนรู้ประกอบสื่อการสอนได้ทันที หรือเปิดดูและดาวน์โหลดเป็นไฟล์ PDF</p>
+            </div>
+          </div>
+
+          <div id="plan-content"></div>
+          <div class="info-cards" id="plan-info"></div>
         </div>
       </div>
     </div>
@@ -1132,8 +1183,35 @@ footer{
         <input type="text" id="a_game_cover" placeholder="https://...">
         <label for="a_game_rules">กติกาการเล่น</label>
         <textarea id="a_game_rules"></textarea>
-        <label for="a_game_skills">ทักษะที่ผู้เรียนได้รับ</label>
+                <label for="a_game_skills">ทักษะที่ผู้เรียนได้รับ</label>
         <textarea id="a_game_skills"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>แผนการจัดการเรียนรู้ (ไฟล์ PDF / URL)</legend>
+        <label for="a_plan_status">สถานะการแสดงผล</label>
+        <select id="a_plan_status">
+          <option value="ready">เผยแพร่แล้ว (แสดงบนหน้าเว็บ)</option>
+          <option value="prep">อยู่ระหว่างจัดทำ</option>
+          <option value="hide">ซ่อนส่วนนี้ไว้ก่อน</option>
+        </select>
+
+        <label for="a_plan_files">รายการไฟล์หรือ URL แผนการจัดการเรียนรู้ (บรรทัดละ 1 ไฟล์)</label>
+        <div class="hint">
+          รูปแบบ: <code>ชื่อแผน | ลิงก์หรือชื่อไฟล์.pdf</code> (รองรับลิงก์ Google Drive, ลิงก์ https://...pdf หรือชื่อไฟล์ในโฟลเดอร์เว็บ เช่น <code>files/plan.pdf</code>)
+        </div>
+        <textarea id="a_plan_files" placeholder="แผนการสอน ป.6 การประมาณค่า | https://drive.google.com/file/d/.../view&#10;แผนการสอน ป.2 การบวก | plan-p2.pdf"></textarea>
+
+        <label for="a_plan_upload">หรือเลือกไฟล์ PDF จากเครื่อง</label>
+        <div class="upload-row">
+          <input type="file" id="a_plan_upload" accept="application/pdf,.pdf">
+        </div>
+        <div class="upload-note" id="a_plan_upload_note">
+          ไฟล์ขนาดไม่เกิน 30 KB จะถูกฝังลงระบบโดยตรง · หากไฟล์ใหญ่กว่านั้น ระบบจะเติมชื่อไฟล์ให้อัตโนมัติ (ให้นำไฟล์ PDF ไปอัปโหลดไว้ในโฟลเดอร์เดียวกับหน้าเว็บ หรือใช้ลิงก์ Google Drive แทน)
+        </div>
+
+        <label for="a_plan_desc">คำอธิบายประกอบแผนการสอน (ไม่บังคับ)</label>
+        <textarea id="a_plan_desc" placeholder="เช่น แผนการจัดการเรียนรู้บูรณาการสื่อเพลง สื่อทำมือ และเกมเทคโนโลยี"></textarea>
       </fieldset>
 
       <fieldset>
@@ -1180,12 +1258,14 @@ const DEFAULTS = {
     hand:{status:'prep', images:'', reel:'', materials:'', howto:''},
     game:{status:'prep', url:'', cover:'', rules:'', skills:''}
   },
+  plan:{status:'ready', files:'', desc:''},
   forms:'', padlet:'',
   team:{status:'hide', members:'', note:''}
 };
 
 let cfg = normalize(localStorage.getItem(KEY) ? JSON.parse(localStorage.getItem(KEY)) : null);
 let slideIdx = 0;
+let planIdx = 0;
 let lyricSize = 17;
 let theaterLyricSize = 20;
 
@@ -1199,6 +1279,7 @@ function normalize(s){
       hand:{...DEFAULTS.bases.hand, ...s.bases?.hand},
       game:{...DEFAULTS.bases.game, ...s.bases?.game}
     },
+    plan: {...DEFAULTS.plan, ...s.plan},
     forms: s.forms || '',
     padlet: s.padlet || '',
     team: {...DEFAULTS.team, ...s.team}
@@ -1242,6 +1323,50 @@ function toFormEmbed(url){
   return u;
 }
 
+function safePdfSrc(raw){
+  const t = (raw || '').trim();
+  if(!t) return '';
+  if(/^https:\/\/\S+$/.test(t)) return t;
+  if(/^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/i.test(t)) return t;
+  // รองรับชื่อไฟล์หรือพาธในโฟลเดอร์เว็บ เช่น plan.pdf หรือ files/แผนการสอน.pdf
+  if(!t.includes('..') && !/^[a-z]+:/i.test(t) && /\.pdf(?:#[^\s]*)?$/i.test(t)){
+    return encodeURI(t);
+  }
+  return '';
+}
+
+function toPdfEmbed(src){
+  if(!src) return null;
+  let m = src.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if(m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  m = src.match(/drive\.google\.com\/open\?id=([\w-]+)/);
+  if(m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  m = src.match(/docs\.google\.com\/document\/d\/([\w-]+)/);
+  if(m) return `https://docs.google.com/document/d/${m[1]}/preview`;
+  return src;
+}
+
+function parsePlanItems(raw){
+  return (raw || '').split('\n').map(l => l.trim()).filter(Boolean).map((line, i) => {
+    const parts = line.split('|');
+    let title, srcRaw;
+    if(parts.length >= 2){
+      title = parts[0].trim();
+      srcRaw = parts.slice(1).join('|').trim();
+    }else{
+      srcRaw = line;
+      title = `แผนการจัดการเรียนรู้ที่ ${i + 1}`;
+    }
+    const src = safePdfSrc(srcRaw);
+    return src ? {
+      title: title || `แผนการจัดการเรียนรู้ที่ ${i + 1}`,
+      src,
+      embed: toPdfEmbed(src),
+      isData: src.startsWith('data:')
+    } : null;
+  }).filter(Boolean);
+}
+
 function videoHtml(url){
   const e = toEmbed(url);
   return e ? `<div class="frame"><iframe src="${e}" title="วิดีโอประกอบนิทรรศการ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" loading="lazy"></iframe></div>` : null;
@@ -1266,13 +1391,16 @@ function renderAll(){
   const logo = safeUrl(cfg.logo);
   $('logoBox').innerHTML = logo ? `<div class="logo-wrap"><img src="${esc(logo)}" alt="โลโก้นิทรรศการ"></div>` : '';
 
-  // Dashboard Status Strip
+    // Dashboard Status Strip
+  const planItems = parsePlanItems(cfg.plan.files);
+  const showPlan = cfg.plan.status !== 'hide';
   $('dashGrid').innerHTML = [
     {href:'#song', num:'01', cls:'n1', title:'เพลงการประมาณค่า', sub:'สื่อเพลง · ป.6', ok:ready('song')},
     {href:'#hand', num:'02', cls:'n2', title:'สื่อมือสื่อใหญ่', sub:'สื่อทำมือ', ok:ready('hand')},
     {href:'#game', num:'03', cls:'n3', title:'เกมร้านค้า McDonald\'s', sub:'เกมดิจิทัล · ป.2', ok:ready('game')},
+    ...(showPlan ? [{href:'#plan', num:'PDF', cls:'n4', title:'แผนการจัดการเรียนรู้', sub:'เอกสารประกอบการสอน', ok:cfg.plan.status === 'ready' && planItems.length > 0}] : []),
     {href:'#eval', num:'★', cls:'n1', title:'ประเมินผล & Padlet', sub:'ร่วมแสดงความคิดเห็น', ok:Boolean(safeUrl(cfg.forms) || extractUrl(cfg.padlet))}
-  ].map(d => `
+  ].map(d => ``
     <a class="dash-card" href="${d.href}">
       <span class="menu-num ${d.cls}">${d.num}</span>
       <span class="d-info"><b>${d.title}</b><small>${d.sub}</small></span>
@@ -1348,10 +1476,60 @@ function renderAll(){
        <p style="font-size:.92rem;color:var(--muted);margin-bottom:16px">ปุ่มเข้าเล่นเกมจะเปิดใช้งานเมื่อเผยแพร่ผลงานแล้ว</p>
        <button class="btn-play-big" type="button" disabled>เข้าเล่นเกม (ยังไม่เปิดให้เล่น)</button>`;
 
-  $('game-info').innerHTML = infoTiles([
+    $('game-info').innerHTML = infoTiles([
     ['กติกาการเล่นเบื้องต้น', b.game.rules],
     ['ทักษะที่ผู้เรียนได้รับ', b.game.skills]
   ], 't-red');
+
+  // ---- LESSON PLAN (PDF) ----
+  $('plan').hidden = !showPlan;
+  $('navPlan').hidden = !showPlan;
+  if(showPlan){
+    if(cfg.plan.status === 'prep'){
+      $('planHeaderBtn').innerHTML = '';
+      $('plan-content').innerHTML = soon();
+    }else if(!planItems.length){
+      $('planHeaderBtn').innerHTML = '';
+      $('plan-content').innerHTML = placeholder('ยังไม่มีไฟล์แผนการจัดการเรียนรู้', 'กรุณาเพิ่มไฟล์ PDF หรือวางลิงก์ URL ในหน้าแอดมิน');
+    }else{
+      planIdx = Math.min(planIdx, planItems.length - 1);
+      const cur = planItems[planIdx];
+      const dlName = cur.title.replace(/[^\w\u0E00-\u0E7F\s\-]/g, '').trim() || 'lesson-plan';
+      $('planHeaderBtn').innerHTML = cur.isData
+        ? `<a class="btn btn-dark" href="${esc(cur.src)}" download="${esc(dlName)}.pdf" style="min-height:36px;padding:6px 14px;font-size:.86rem">ดาวน์โหลด PDF ⬇</a>`
+        : `<a class="btn btn-dark" href="${esc(cur.src)}" target="_blank" rel="noopener" style="min-height:36px;padding:6px 14px;font-size:.86rem">เปิดเต็มหน้าจอ ↗</a>`;
+
+      const tabs = planItems.length > 1
+        ? `<div class="plan-tabs">${planItems.map((it, i) =>
+            `<button class="plan-tab ${i===planIdx?'active':''}" type="button" data-plan="${i}">${esc(it.title)}</button>`
+          ).join('')}</div>`
+        : '';
+
+      const footerLink = cur.isData
+        ? `<a href="${esc(cur.src)}" download="${esc(dlName)}.pdf" style="color:var(--red);font-weight:600">ดาวน์โหลดไฟล์ PDF ⬇</a>`
+        : `<div style="display:flex;gap:14px;flex-wrap:wrap">
+             <a href="${esc(cur.src)}" target="_blank" rel="noopener" style="color:var(--red);font-weight:600">เปิดอ่านเต็มหน้าจอ ↗</a>
+             ${/\.pdf(?:#|$)/i.test(cur.src) ? `<a href="${esc(cur.src)}" download="${esc(dlName)}.pdf" style="color:var(--ink);font-weight:600">ดาวน์โหลดไฟล์ ⬇</a>` : ''}
+           </div>`;
+
+      $('plan-content').innerHTML = `
+        ${tabs}
+        <div class="plan-bar">
+          <b>${esc(cur.title)}</b>
+          ${!cur.isData ? `<button class="btn btn-line" type="button" id="planCopy" style="min-height:36px;padding:5px 12px;font-size:.84rem">คัดลอกลิงก์</button>` : ''}
+        </div>
+        <div class="embed-box pdf-embed">
+          <iframe src="${esc(cur.embed)}" title="${esc(cur.title)}" loading="lazy"></iframe>
+          <div class="embed-note">
+            <span>หากไฟล์ PDF ไม่แสดงผลบนมือถือ สามารถกดเปิดอ่านเต็มหน้าจอหรือดาวน์โหลดได้ทันที</span>
+            ${footerLink}
+          </div>
+        </div>`;
+    }
+    $('plan-info').innerHTML = cfg.plan.desc
+      ? infoTiles([['รายละเอียดแผนการจัดการเรียนรู้', cfg.plan.desc]])
+      : '';
+  }
 
   // ---- SECTION 4: EVALUATION (EMBEDDED FORMS + PADLET) ----
   const fUrl = safeUrl(cfg.forms);
@@ -1553,6 +1731,19 @@ document.addEventListener('click', e => {
     return;
   }
 
+    const pTab = e.target.closest('[data-plan]');
+  if(pTab){ planIdx = Number(pTab.dataset.plan); renderAll(); return; }
+
+  if(e.target.id === 'planCopy'){
+    const items = parsePlanItems(cfg.plan.files);
+    const cur = items[planIdx];
+    if(cur && !cur.isData){
+      const full = /^https:\/\//.test(cur.src) ? cur.src : new URL(cur.src, location.href).href;
+      copy(full, 'คัดลอกลิงก์แผนการสอนแล้ว');
+    }
+    return;
+  }
+
   if(e.target.id === 'gameCopy') copy(safeUrl(cfg.bases.game.url), 'คัดลอกลิงก์เกมแล้ว');
   if(e.target.id === 'formCopy') copy(safeUrl(cfg.forms), 'คัดลอกลิงก์แบบประเมินแล้ว');
 });
@@ -1575,7 +1766,7 @@ const navObserver = new IntersectionObserver(entries => {
     }
   });
 }, {rootMargin:'-30% 0px -55% 0px'});
-['song','hand','game','eval','team'].forEach(id => {
+['song','hand','game','plan','eval','team'].forEach(id => {
   const el = $(id); if(el) navObserver.observe(el);
 });
 
@@ -1638,8 +1829,13 @@ function fillAdmin(){
   $('a_hand_materials').value = b.hand.materials; $('a_hand_howto').value = b.hand.howto;
   $('a_game_status').value = b.game.status; $('a_game_url').value = b.game.url; $('a_game_cover').value = b.game.cover;
   $('a_game_rules').value = b.game.rules; $('a_game_skills').value = b.game.skills;
+  $('a_plan_status').value = cfg.plan.status;
+  $('a_plan_files').value = cfg.plan.files;
+  $('a_plan_desc').value = cfg.plan.desc;
+  $('a_plan_upload').value = '';
   $('a_forms').value = cfg.forms; $('a_padlet').value = cfg.padlet;
   $('a_team_status').value = cfg.team.status;
+
   $('a_team_members').value = cfg.team.members;
   $('a_team_note').value = cfg.team.note;
   $('saveErr').textContent = '';
@@ -1657,6 +1853,37 @@ $('loginBtn').onclick = () => {
     $('loginView').hidden = true; $('adminView').hidden = false;
   } else $('pwErr').textContent = 'รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง';
 };
+
+$('a_plan_upload').addEventListener('change', e => {
+  const file = e.target.files?.[0];
+  if(!file) return;
+  if(!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf'){
+    toast('กรุณาเลือกไฟล์นามสกุล .pdf เท่านั้น');
+    e.target.value = '';
+    return;
+  }
+  const baseName = file.name.replace(/\.pdf$/i, '');
+  const appendLine = line => {
+    const box = $('a_plan_files');
+    box.value = box.value.trim() ? box.value.trim() + '\n' + line : line;
+  };
+  if(file.size <= 30 * 1024){
+    const reader = new FileReader();
+    reader.onload = () => {
+      appendLine(`${baseName} | ${reader.result}`);
+      $('a_plan_upload_note').textContent = `เพิ่มไฟล์ "${file.name}" (${Math.round(file.size/1024)} KB) เรียบร้อยแล้ว กดบันทึกการตั้งค่าเพื่อเผยแพร่ได้เลย`;
+      toast('แนบไฟล์ PDF เรียบร้อยแล้ว');
+    };
+    reader.readAsDataURL(file);
+  }else{
+    const kb = Math.round(file.size / 1024);
+    const sizeText = kb >= 1024 ? (kb/1024).toFixed(2) + ' MB' : kb + ' KB';
+    appendLine(`${baseName} | ${file.name}`);
+    $('a_plan_upload_note').innerHTML = `<strong style="color:var(--red)">ไฟล์ "${esc(file.name)}" มีขนาด ${sizeText}</strong> (เกินขีดจำกัด 30 KB ของช่องตาราง Google Sheets) ระบบเติมชื่อไฟล์ให้แล้ว — ให้นำไฟล์ <code>${esc(file.name)}</code> ไปอัปโหลดไว้ในโฟลเดอร์เดียวกับหน้าเว็บ หรือเปลี่ยนเป็นลิงก์ Google Drive แทนค่ะ`;
+    toast('เติมชื่อไฟล์ PDF ให้แล้ว (อย่าลืมอัปโหลดไฟล์คู่กับหน้าเว็บ)');
+  }
+  e.target.value = '';
+});
 
 $('saveBtn').onclick = async () => {
   const forms = $('a_forms').value.trim(), padletRaw = $('a_padlet').value.trim(), logo = $('a_logo').value.trim();
@@ -1678,6 +1905,11 @@ $('saveBtn').onclick = async () => {
             materials:$('a_hand_materials').value, howto:$('a_hand_howto').value},
       game:{status:$('a_game_status').value, url:$('a_game_url').value.trim(), cover:$('a_game_cover').value.trim(),
             rules:$('a_game_rules').value, skills:$('a_game_skills').value}
+    },
+    plan:{
+      status:$('a_plan_status').value,
+      files:$('a_plan_files').value,
+      desc:$('a_plan_desc').value
     },
     forms, padlet,
     team:{
